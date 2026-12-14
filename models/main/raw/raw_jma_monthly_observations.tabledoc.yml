@@ -1,0 +1,28 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+description: 気象官署の月別観測値（過去の気象データ検索の月別値ページ monthly_s3.php）の生データ
+hidden: true
+columns:
+  - name: block_no
+    description: 観測所番号（気象官署、5桁のブロック番号）
+  - name: year
+    description: 年
+  - name: month
+    description: 月
+  - name: temp_avg_c
+    description: 日平均気温の月平均値（℃）
+  - name: temp_max_avg_c
+    description: 日最高気温の月平均値（℃）
+  - name: temp_min_avg_c
+    description: 日最低気温の月平均値（℃）
+  - name: wind_speed_avg_ms
+    description: 平均風速の月平均値（m/s）
+  - name: pressure_sea_hpa
+    description: 海面気圧の月平均値（hPa）
+  - name: humidity_avg_pct
+    description: 相対湿度の月平均値（%）
+  - name: sunshine_hours
+    description: 日照時間の月合計（時間）
+  - name: precipitation_mm
+    description: 降水量の月合計（mm）
+  - name: snowfall_cm
+    description: 降雪の深さの月合計（cm）

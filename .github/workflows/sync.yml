@@ -20,5 +20,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: jma
+      # 直近の実測は 33 分。月別観測値（約 1,400 ページ、1 秒間隔）で 30 分ほど伸びる
+      timeout_minutes: 120
     secrets:
       DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}

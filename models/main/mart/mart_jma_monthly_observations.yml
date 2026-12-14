@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: mart_jma_monthly_observations
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: block_no
+        data_type: VARCHAR
+      - name: year
+        data_type: INTEGER
+      - name: month
+        data_type: INTEGER
+      - name: month_start
+        data_type: DATE
+      - name: temp_avg_c
+        data_type: DOUBLE
+      - name: temp_max_avg_c
+        data_type: DOUBLE
+      - name: temp_min_avg_c
+        data_type: DOUBLE
+      - name: precipitation_mm
+        data_type: DOUBLE
+      - name: sunshine_hours
+        data_type: DOUBLE
+      - name: snowfall_cm
+        data_type: INTEGER
+      - name: humidity_avg_pct
+        data_type: INTEGER
+      - name: wind_speed_avg_ms
+        data_type: DOUBLE
+      - name: pressure_sea_hpa
+        data_type: DOUBLE
