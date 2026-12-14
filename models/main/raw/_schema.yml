@@ -154,6 +154,21 @@ models:
       - name: snowfall_cm
       - name: snow_depth_cm
 
+  - name: raw_jma_monthly_observations
+    columns:
+      - name: block_no
+      - name: year
+      - name: month
+      - name: temp_avg_c
+      - name: temp_max_avg_c
+      - name: temp_min_avg_c
+      - name: wind_speed_avg_ms
+      - name: pressure_sea_hpa
+      - name: humidity_avg_pct
+      - name: sunshine_hours
+      - name: precipitation_mm
+      - name: snowfall_cm
+
   - name: raw_jma_hourly_observations
     columns:
       - name: block_no

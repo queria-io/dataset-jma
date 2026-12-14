@@ -1,0 +1,59 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title: 気象庁 月別観測値（気象官署、観測開始から）
+description: |-
+  気象官署の月別観測値です。観測所 × 年月ごとに気温（日平均・日最高・日最低の月平均）、降水量・日照時間・降雪の月合計、湿度・風速・海面気圧の月平均を持ちます。
+
+  - 観測開始の年から前月までです。東京は 1875 年から、多くの地点は 1880〜1950 年代からです
+  - 資料不足値（"]"）・疑問値・欠測・観測していない要素・現象のない月は NULL です。準正常値（")"）は値として入っています
+  - 観測所の移転があっても系列はつないだままです。長期の比較では移転の時期に注意してください
+topics:
+  - 気象
+  - 観測値
+  - 気温
+  - 降水量
+  - 日照時間
+  - 積雪
+  - 気候
+  - 長期変化
+  - 気象官署
+  - 気象庁
+sources:
+  - etrn
+columns:
+  - name: block_no
+    title: 観測所番号
+    description: 気象官署のブロック番号（5桁）。mart_jma_observation_stationsと結合できる
+  - name: year
+    title: 年
+  - name: month
+    title: 月
+  - name: month_start
+    title: 月の初日
+    description: 年と月から作った日付（その月の1日）
+  - name: temp_avg_c
+    title: 月平均気温
+    description: 日平均気温の月平均値（℃）
+  - name: temp_max_avg_c
+    title: 日最高気温の月平均
+    description: 摂氏（℃）
+  - name: temp_min_avg_c
+    title: 日最低気温の月平均
+    description: 摂氏（℃）
+  - name: precipitation_mm
+    title: 月降水量
+    description: 合計（mm）
+  - name: sunshine_hours
+    title: 月間日照時間
+    description: 合計（時間）
+  - name: snowfall_cm
+    title: 月間降雪量
+    description: 降雪の深さの合計（cm）。降雪を観測していない地点・現象のない月はNULL
+  - name: humidity_avg_pct
+    title: 平均湿度
+    description: 相対湿度の月平均値（%）
+  - name: wind_speed_avg_ms
+    title: 平均風速
+    description: 月平均値（m/s）
+  - name: pressure_sea_hpa
+    title: 海面気圧
+    description: 月平均値（hPa）

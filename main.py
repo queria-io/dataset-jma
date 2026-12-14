@@ -84,6 +84,10 @@ ETRN_DAILY_S1_URL = "https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php"
 # https://www.data.jma.go.jp/stats/etrn/index.php
 ETRN_HOURLY_S1_URL = "https://www.data.jma.go.jp/stats/etrn/view/hourly_s1.php"
 
+# 気象官署の月別値ページ（monthly_s3.php）。1 ページ＝1 観測所の 1 要素で、観測開始年から
+# 当年までの年 × 月（と年の値）の表になっている。要素は view で選ぶ。
+ETRN_MONTHLY_S3_URL = "https://www.data.jma.go.jp/stats/etrn/view/monthly_s3.php"
+
 # 都府県・地方の区分コード（prec_no）。北海道などは複数に分かれるため 47 都道府県より多い。
 # 全国の観測所選択ページを列挙する起点。
 OBS_PREC_NOS = [
@@ -112,6 +116,20 @@ OBS_COLUMNS = {
     16: ("sunshine_hours", "float"),
     17: ("snowfall_cm", "int"),
     18: ("snow_depth_cm", "int"),
+}
+
+# monthly_s3.php の view → (出力カラム名, 型)。月の値として使う中核要素に絞る。
+# 取得ページ数＝気象官署数×要素数（約 150 × 9）。
+MONTHLY_OBS_VIEWS = {
+    "a1": ("temp_avg_c", "float"),           # 日平均気温の月平均値
+    "a2": ("temp_max_avg_c", "float"),       # 日最高気温の月平均値
+    "a3": ("temp_min_avg_c", "float"),       # 日最低気温の月平均値
+    "a4": ("wind_speed_avg_ms", "float"),    # 平均風速の月平均値
+    "a5": ("pressure_sea_hpa", "float"),     # 海面気圧の月平均値
+    "a7": ("humidity_avg_pct", "int"),       # 相対湿度の月平均値
+    "p4": ("sunshine_hours", "float"),       # 日照時間の月合計
+    "p5": ("precipitation_mm", "float"),     # 降水量の月合計
+    "p6": ("snowfall_cm", "int"),            # 降雪の深さの月合計
 }
 
 # 時別値を取り込む直近の日数（MVP の取得範囲）。時別値は 1 ページ＝1 観測所の 1 日分で、
@@ -173,6 +191,7 @@ OBS_STATIONS_PATH = WORK_DIR / "jma_observation_stations.ndjson"
 DAILY_OBS_PATH = WORK_DIR / "jma_daily_observations.ndjson"
 HOURLY_OBS_PATH = WORK_DIR / "jma_hourly_observations.ndjson"
 SAKURA_PATH = WORK_DIR / "jma_sakura_phenology.ndjson"
+MONTHLY_OBS_PATH = WORK_DIR / "jma_monthly_observations.ndjson"
 
 # 気象官署（管区・地方気象台や測候所相当）の観測所種別。
 # amedas のうち type A/B が気象官署に相当する。
@@ -228,6 +247,7 @@ def main() -> None:
     _build_weekly_forecasts()
     stations = _build_observation_stations()
     _build_daily_observations(stations)
+    _build_monthly_observations(stations)
     _build_hourly_observations()
 
     dbt = dbtRunner()
@@ -1058,6 +1078,64 @@ def _build_daily_observations(stations: list[tuple[str, str]]) -> None:
                     out.write(json.dumps(row, ensure_ascii=False) + "\n")
                     count += 1
     print(f"  jma_daily_observations.ndjson: {count} rows / {len(stations)} stations")
+
+
+def _monthly_value(cell: str, kind: str):
+    """月別値の値欄をパースする。")"（準正常値）は値として使い、"]"（資料不足値）・
+    "#"（疑問値）・"×"（欠測）・"///"（観測なし）・"--"（現象なし）・空欄は欠損（None）にする。"""
+    text = cell.replace("\xa0", " ").strip()
+    if re.search(r"[\]#×]", text):
+        return None
+    return _obs_value(text, kind)
+
+
+def _parse_monthly_s3(html: str) -> list[tuple[int, list[str]]]:
+    """monthly_s3.php（気象官署の月別値、1 要素の全年）の HTML から (年, 1〜12 月のセル) を取り出す。
+
+    データ行は先頭セルに年（monthly_s1.php への year= リンク）があり、続く 13 セルが
+    1〜12 月と年の値。年のセルは閉じタグが無いので、年のリンクのあとの data_ セルを読む。
+    """
+    rows: list[tuple[int, list[str]]] = []
+    for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", html, re.S):
+        m = re.search(r"monthly_s1\.php\?[^\"]*year=(\d{4})", tr)
+        if m is None:
+            continue
+        cells = [
+            re.sub(r"<[^>]+>", "", c)
+            for c in re.findall(r'<td class="data_[^"]*"[^>]*>(.*?)</td>', tr, re.S)
+        ]
+        if len(cells) < 12:
+            continue
+        rows.append((int(m.group(1)), cells[:12]))
+    return rows
+
+
+def _build_monthly_observations(stations: list[tuple[str, str]]) -> None:
+    """気象官署ごと・要素ごとに月別値ページ（観測開始年から当年まで）を取得し、観測所×年月の NDJSON に整形する。
+
+    全要素が欠損の年月（観測開始前・当月以降・資料不足の月）は除く。
+    """
+    count = 0
+    with MONTHLY_OBS_PATH.open("w", encoding="utf-8") as out:
+        for prec_no, block_no in stations:
+            by_month: dict[tuple[int, int], dict] = {}
+            for view, (column, kind) in MONTHLY_OBS_VIEWS.items():
+                url = (
+                    f"{ETRN_MONTHLY_S3_URL}?prec_no={prec_no}&block_no={block_no}"
+                    f"&year=&month=&day=&view={view}"
+                )
+                html = _fetch_text(url)
+                for year, cells in _parse_monthly_s3(html):
+                    for month, cell in enumerate(cells, start=1):
+                        value = _monthly_value(cell, kind)
+                        if value is not None:
+                            by_month.setdefault((year, month), {})[column] = value
+            for (year, month), values in sorted(by_month.items()):
+                row = {"block_no": block_no, "year": year, "month": month}
+                row.update({column: values.get(column) for column, _ in MONTHLY_OBS_VIEWS.values()})
+                out.write(json.dumps(row, ensure_ascii=False) + "\n")
+                count += 1
+    print(f"  jma_monthly_observations.ndjson: {count} rows / {len(stations)} stations")
 
 
 def _obs_direction(cell: str):

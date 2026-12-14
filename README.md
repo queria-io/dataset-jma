@@ -1,17 +1,17 @@
 # 気象庁
 
-[気象庁](https://www.jma.go.jp/)が公開している気象・地震のデータを、SQL で検索・集計できるテーブルにしたデータセットです。観測所と予報区のマスタ、短期・週間の天気予報、気象官署の日別・時別の観測値、アメダスの日別平年値、地震の震源、台風の経路（1951 年〜）、さくらの開花日・満開日（1953 年〜）を収録しています。
+[気象庁](https://www.jma.go.jp/)が公開している気象・地震のデータを、SQL で検索・集計できるテーブルにしたデータセットです。観測所と予報区のマスタ、短期・週間の天気予報、気象官署の月別（観測開始から）・日別・時別の観測値、アメダスの日別平年値、地震の震源、台風の経路（1951 年〜）、さくらの開花日・満開日（1953 年〜）を収録しています。
 
 ## 出典と利用条件
 
-観測所一覧・地域コード・天気予報は非公式の JSON 配信（気象庁サイトが内部利用しているエンドポイント）を、日別平年値は平年値ダウンロードの配布ファイルを、気象官署の観測所一覧・日別観測値・時別観測値は過去の気象データ検索のページを、台風の経路は RSMC 東京・台風センターのベストトラック配布ファイルを、さくらの開花日・満開日は生物季節観測の累年表のページを出典として利用しています。
+観測所一覧・地域コード・天気予報は非公式の JSON 配信（気象庁サイトが内部利用しているエンドポイント）を、日別平年値は平年値ダウンロードの配布ファイルを、気象官署の観測所一覧・月別観測値・日別観測値・時別観測値は過去の気象データ検索のページを、台風の経路は RSMC 東京・台風センターのベストトラック配布ファイルを、さくらの開花日・満開日は生物季節観測の累年表のページを出典として利用しています。
 
 - 観測所一覧: https://www.jma.go.jp/bosai/amedas/const/amedastable.json
 - 地域コード: https://www.jma.go.jp/bosai/common/const/area.json
 - 天気予報: https://www.jma.go.jp/bosai/forecast/
 - 震源データ（地震月報 カタログ編）: https://www.data.jma.go.jp/eqev/data/bulletin/hypo.html
 - 日別平年値: https://www.data.jma.go.jp/stats/data/mdrr/normal/index.html （normal_amedas_daily）
-- 気象官署の観測所一覧・日別観測値: https://www.data.jma.go.jp/stats/etrn/index.php （過去の気象データ検索）
+- 気象官署の観測所一覧・月別観測値・日別観測値: https://www.data.jma.go.jp/stats/etrn/index.php （過去の気象データ検索）
 - 台風の経路（ベストトラック）: https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/Besttracks/index.html
 - さくらの開花日・満開日（生物季節観測）: https://www.data.jma.go.jp/sakura/data/index.html
 
@@ -24,6 +24,7 @@
 | `main.mart_jma_stations` | アメダス観測所の一覧 |
 | `main.mart_jma_areas` | 予報区の地域コード |
 | `main.mart_jma_observation_stations` | 気象官署の一覧 |
+| `main.mart_jma_monthly_observations` | 気象官署の月別観測値（観測開始から） |
 | `main.mart_jma_daily_observations` | 気象官署の日別観測値（直近数か月） |
 | `main.mart_jma_hourly_observations` | 気象官署の時別観測値（主要地点の直近数日） |
 | `main.mart_jma_normals_daily` | アメダス観測所の日別平年値（1991〜2020 年） |
@@ -48,6 +49,17 @@ WHERE s.station_name = '東京'
 ORDER BY d.observed_date DESC;
 ```
 
+東京の 8 月の平均気温を 10 年ごとに平均する:
+
+```sql
+SELECT (m.year // 10) * 10 AS decade, round(avg(m.temp_avg_c), 1) AS august_temp_c
+FROM jma.main.mart_jma_monthly_observations AS m
+JOIN jma.main.mart_jma_observation_stations AS s USING (block_no)
+WHERE s.station_name = '東京' AND m.month = 8
+GROUP BY ALL
+ORDER BY decade;
+```
+
 東京のさくらの開花日と、平年との差の推移を出す:
 
 ```sql
@@ -62,6 +74,8 @@ ORDER BY year;
 - 天気予報のテーブルは、ビルド時点の最新の発表だけを持ちます。過去の予報は蓄積していません
 - 気象官署（`mart_jma_observation_stations`、ブロック番号）とアメダス観測所（`mart_jma_stations`、観測所 ID）は番号の体系が違います。両者は地点名で対応づけてください
 - 観測していない要素、現象のない日、欠測は NULL です
+- 月別観測値では、資料不足値（"]"）と疑問値も NULL にしています。準正常値（")"）は値として入っています
+- 月別観測値は観測所の移転があっても系列をつないだままです。長期の比較では移転の時期に注意してください
 
 ## main.mart_jma_stations
 
@@ -107,6 +121,10 @@ ORDER BY year;
 - prec_no: 地方区分コード（VARCHAR、都府県・地方の区分。北海道などは複数に分かれる）
 - station_name / station_kana: 観測所名 漢字 / カナ（VARCHAR）
 - lat / lon: 緯度 / 経度（DOUBLE、十進度・世界測地系）
+
+## main.mart_jma_monthly_observations
+
+気象官署の月別観測値です。観測所×年月ごとに、気温（日平均・日最高・日最低の月平均）、降水量・日照時間・降雪の深さの月合計、相対湿度・平均風速・海面気圧の月平均を持ちます。観測開始の年（東京は 1875 年）から前月までを収録しています。block_no で mart_jma_observation_stations と結合できます。資料不足値（"]"）・疑問値・欠測・観測していない要素・現象のない月は NULL です。
 
 ## main.mart_jma_daily_observations
 
