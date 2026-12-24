@@ -1,3 +1,5 @@
+{{ config(materialized='table') }}
+
 select
     block_no,
     observed_date,
