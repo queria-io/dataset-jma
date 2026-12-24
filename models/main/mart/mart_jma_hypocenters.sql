@@ -1,5 +1,3 @@
-{{ config(materialized='view') }}
-
 select
     origin_time,
     latitude,

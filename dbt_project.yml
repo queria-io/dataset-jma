@@ -21,4 +21,4 @@ models:
       raw:
         +materialized: table
       mart:
-        +materialized: view
+        +materialized: table

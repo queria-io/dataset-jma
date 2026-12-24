@@ -1,5 +1,3 @@
-{{ config(materialized='view') }}
-
 select
     block_no,
     prec_no,

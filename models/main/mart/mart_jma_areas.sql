@@ -1,5 +1,3 @@
-{{ config(materialized='view') }}
-
 select
     area_code,
     level,

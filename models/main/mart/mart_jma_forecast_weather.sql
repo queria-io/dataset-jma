@@ -1,5 +1,3 @@
-{{ config(materialized='view') }}
-
 select
     office_code,
     report_datetime::timestamptz as report_datetime,
