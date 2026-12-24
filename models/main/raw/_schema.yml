@@ -147,12 +147,27 @@ models:
       - name: block_no
       - name: observed_date
       - name: precipitation_mm
+      - name: precipitation_mm_none
+      - name: precipitation_mm_quality
       - name: temp_avg_c
+      - name: temp_avg_c_quality
       - name: temp_max_c
+      - name: temp_max_c_quality
       - name: temp_min_c
+      - name: temp_min_c_quality
       - name: sunshine_hours
+      - name: sunshine_hours_none
+      - name: sunshine_hours_quality
       - name: snowfall_cm
+      - name: snowfall_cm_none
+      - name: snowfall_cm_quality
       - name: snow_depth_cm
+      - name: snow_depth_cm_none
+      - name: snow_depth_cm_quality
+      - name: weather_day
+      - name: weather_day_quality
+      - name: weather_night
+      - name: weather_night_quality
 
   - name: raw_jma_monthly_observations
     columns:

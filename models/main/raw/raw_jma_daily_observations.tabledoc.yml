@@ -1,5 +1,5 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-description: 気象官署の日別観測値（過去の気象データ検索の日別値ページ daily_s1.php）の生データ
+description: 気象官署の日別観測値（過去の気象データ・ダウンロードの CSV）の生データ
 hidden: true
 columns:
   - name: block_no
@@ -8,15 +8,45 @@ columns:
     description: 観測日
   - name: precipitation_mm
     description: 日降水量の合計（mm）
+  - name: precipitation_mm_none
+    description: 日降水量の合計の現象が無かったか
+  - name: precipitation_mm_quality
+    description: 日降水量の合計の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
   - name: temp_avg_c
     description: 日平均気温（℃）
+  - name: temp_avg_c_quality
+    description: 日平均気温の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
   - name: temp_max_c
     description: 日最高気温（℃）
+  - name: temp_max_c_quality
+    description: 日最高気温の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
   - name: temp_min_c
     description: 日最低気温（℃）
+  - name: temp_min_c_quality
+    description: 日最低気温の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
   - name: sunshine_hours
     description: 日照時間（時間）
+  - name: sunshine_hours_none
+    description: 日照時間の現象が無かったか
+  - name: sunshine_hours_quality
+    description: 日照時間の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
   - name: snowfall_cm
     description: 降雪の合計（cm）
+  - name: snowfall_cm_none
+    description: 降雪の合計の現象が無かったか
+  - name: snowfall_cm_quality
+    description: 降雪の合計の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
   - name: snow_depth_cm
     description: 最深積雪（cm）
+  - name: snow_depth_cm_none
+    description: 最深積雪の現象が無かったか
+  - name: snow_depth_cm_quality
+    description: 最深積雪の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+  - name: weather_day
+    description: 昼（6〜18 時）の天気概況
+  - name: weather_day_quality
+    description: 昼の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+  - name: weather_night
+    description: 夜（18 時〜翌日 6 時）の天気概況
+  - name: weather_night_quality
+    description: 夜の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）

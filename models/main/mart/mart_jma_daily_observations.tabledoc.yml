@@ -1,12 +1,15 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
 title: 気象庁 日別観測値（気象官署）
 description: |-
-  気象官署の日別観測値です。観測所 × 日ごとに日平均・日最高・日最低気温、日降水量、日照時間、降雪・最深積雪を持ちます。
+  気象官署の日別観測値です。観測所 × 日ごとに昼と夜の天気、日平均・日最高・日最低気温、日降水量、日照時間、降雪・最深積雪を持ちます。
 
-  - 全国の気象官署の直近数か月分です
-  - 観測していない要素、現象のない日、欠測は NULL です
+  - 観測開始から前日までです。気温は函館の 1873 年、東京の 1875 年が最も古く、開始の時期は観測所によって違います
+  - 日照時間は 1961 年から、天気は 1967 年からです。天気は、目視の観測を終えた観測所では途中までです
+  - 降水・日照・降雪・積雪の無い日は 0 です。観測していない要素、資料不足値、疑問値、欠測は NULL です
+  - 観測所の移転があっても系列はつないだままです。長期の比較では移転の時期に注意してください
 topics:
   - 気象
+  - 天気
   - 観測値
   - 気温
   - 降水量
@@ -15,7 +18,7 @@ topics:
   - 気象官署
   - 気象庁
 sources:
-  - etrn
+  - obsdl
 columns:
   - name: block_no
     title: 観測所番号
@@ -23,6 +26,12 @@ columns:
   - name: observed_date
     title: 観測日
     description: 観測日（日本標準時）
+  - name: weather_day
+    title: 昼の天気
+    description: 6〜18 時の天気概況（例 晴後一時曇）。1967 年から
+  - name: weather_night
+    title: 夜の天気
+    description: 18 時〜翌日 6 時の天気概況。1967 年から
   - name: temp_avg_c
     title: 日平均気温
     description: 摂氏（℃）
@@ -34,13 +43,16 @@ columns:
     description: 摂氏（℃）
   - name: precipitation_mm
     title: 日降水量
-    description: 合計（mm）。現象のない日・欠測はNULL
+    description: 合計（mm）。降水の無い日と、わずかで測れない降水だけの日は 0
+  - name: has_precipitation
+    title: 降水の有無
+    description: 雨や雪が降ったか。降水量が 0 でも、わずかに降った日は true
   - name: sunshine_hours
     title: 日照時間
-    description: 時間
+    description: 時間。1961 年から
   - name: snowfall_cm
     title: 降雪の合計
-    description: センチメートル（cm）。現象のない日・観測なしはNULL
+    description: センチメートル（cm）。現象の無い日は 0
   - name: snow_depth_cm
     title: 最深積雪
-    description: センチメートル（cm）。現象のない日・観測なしはNULL
+    description: センチメートル（cm）。現象の無い日は 0

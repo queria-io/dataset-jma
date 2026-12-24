@@ -11,6 +11,10 @@ models:
         data_type: VARCHAR
       - name: observed_date
         data_type: DATE
+      - name: weather_day
+        data_type: VARCHAR
+      - name: weather_night
+        data_type: VARCHAR
       - name: temp_avg_c
         data_type: DOUBLE
       - name: temp_max_c
@@ -19,6 +23,8 @@ models:
         data_type: DOUBLE
       - name: precipitation_mm
         data_type: DOUBLE
+      - name: has_precipitation
+        data_type: BOOLEAN
       - name: sunshine_hours
         data_type: DOUBLE
       - name: snowfall_cm

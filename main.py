@@ -21,6 +21,8 @@ from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
+from daily_observations import ingest_daily_observations
+
 AMEDAS_TABLE_URL = "https://www.jma.go.jp/bosai/amedas/const/amedastable.json"
 AREA_URL = "https://www.jma.go.jp/bosai/common/const/area.json"
 
@@ -73,11 +75,9 @@ SAKURA_DEFAULT_SPECIES = "そめいよしの"
 FORECAST_BASE_URL = "https://www.jma.go.jp/bosai/forecast/data/forecast"
 
 # 過去の気象データ検索の観測所選択ページと、気象官署の日別値ページ（daily_s1.php）。
-# 観測所選択ページ（prec_no ごと）で気象官署の一覧・位置を取得し、日別値ページを
-# prec_no × block_no × 年月で取得する。1 ページ＝1 観測所の 1 か月分（UTF-8 の HTML 表）。
+# 観測所選択ページ（prec_no ごと）で気象官署の一覧・位置を取得する。
 # https://www.data.jma.go.jp/stats/etrn/index.php
 ETRN_PREF_URL = "https://www.data.jma.go.jp/stats/etrn/select/prefecture.php"
-ETRN_DAILY_S1_URL = "https://www.data.jma.go.jp/stats/etrn/view/daily_s1.php"
 
 # 気象官署の時別値ページ（hourly_s1.php）。1 ページ＝1 観測所の 1 日分（毎正時の UTF-8 HTML 表）。
 # 主要観測所 × prec_no × block_no × 年月日で取得する。
@@ -99,24 +99,8 @@ OBS_PREC_NOS = [
     "99",
 ]
 
-# 日別値を取り込む直近の月数（MVP の取得範囲）。取得ページ数＝気象官署数×月数のため、
-# ここで期間を絞る。過去月の確定値は変わらないので、必要に応じて拡張・増分化できる。
-OBS_MONTHS = 6
-
-# daily_s1.php（気象官署の日別値）テーブルの列位置 → (出力カラム名, 型)。
-# 平年値テーブル mart_jma_normals_daily と対になる中核要素に絞る。
-# 列: 0=日 1=現地気圧 2=海面気圧 3=降水量合計 4=最大1時間降水量 5=最大10分間降水量
-#     6=平均気温 7=最高気温 8=最低気温 9=平均湿度 10=最小湿度 11=平均風速 …
-#     16=日照時間 17=降雪合計 18=最深積雪 19=昼の天気概況 20=夜の天気概況
-OBS_COLUMNS = {
-    3: ("precipitation_mm", "float"),
-    6: ("temp_avg_c", "float"),
-    7: ("temp_max_c", "float"),
-    8: ("temp_min_c", "float"),
-    16: ("sunshine_hours", "float"),
-    17: ("snowfall_cm", "int"),
-    18: ("snow_depth_cm", "int"),
-}
+# 日別値の取得にかける時間の上限（分）。取り切れなかった期間は次のビルドで取得する
+DAILY_OBS_MAX_MINUTES = 180
 
 # monthly_s3.php の view → (出力カラム名, 型)。月の値として使う中核要素に絞る。
 # 取得ページ数＝気象官署数×要素数（約 150 × 9）。
@@ -188,7 +172,6 @@ FORECAST_TEMPS_PATH = WORK_DIR / "jma_forecast_temps.ndjson"
 WEEKLY_FORECASTS_PATH = WORK_DIR / "jma_weekly_forecasts.ndjson"
 WEEKLY_FORECAST_TEMPS_PATH = WORK_DIR / "jma_weekly_forecast_temps.ndjson"
 OBS_STATIONS_PATH = WORK_DIR / "jma_observation_stations.ndjson"
-DAILY_OBS_PATH = WORK_DIR / "jma_daily_observations.ndjson"
 HOURLY_OBS_PATH = WORK_DIR / "jma_hourly_observations.ndjson"
 SAKURA_PATH = WORK_DIR / "jma_sakura_phenology.ndjson"
 MONTHLY_OBS_PATH = WORK_DIR / "jma_monthly_observations.ndjson"
@@ -246,9 +229,9 @@ def main() -> None:
     _build_forecasts()
     _build_weekly_forecasts()
     stations = _build_observation_stations()
-    _build_daily_observations(stations)
     _build_monthly_observations(stations)
     _build_hourly_observations()
+    _ingest_daily_observations()
 
     dbt = dbtRunner()
 
@@ -1005,20 +988,6 @@ def _build_observation_stations() -> list[tuple[str, str]]:
     return stations
 
 
-def _recent_year_months(n: int) -> list[tuple[int, int]]:
-    """当月から遡って直近 n か月の (年, 月) を古い順に返す。"""
-    today = date.today()
-    year, month = today.year, today.month
-    result: list[tuple[int, int]] = []
-    for _ in range(n):
-        result.append((year, month))
-        month -= 1
-        if month == 0:
-            month = 12
-            year -= 1
-    return list(reversed(result))
-
-
 def _obs_value(cell: str, kind: str):
     """日別値の値欄をパースする。先頭の符号付き数値のみ採用し、品質記号（")" 準正常値・
     "]" 資料不足値 など）は落とす。"--"（現象なし）・"×"（欠測）・空欄は欠損（None）。"""
@@ -1026,58 +995,6 @@ def _obs_value(cell: str, kind: str):
     if m is None:
         return None
     return int(m.group()) if kind == "int" else float(m.group())
-
-
-def _parse_daily_s1(html: str) -> list[tuple[int, list[str]]]:
-    """daily_s1.php（気象官署の日別値）の HTML から (日, セル配列) の並びを取り出す。
-
-    データ行は class="mtx" で、先頭セルが日、以降に気圧・降水量・気温・…の順で並ぶ。
-    """
-    rows: list[tuple[int, list[str]]] = []
-    for tr in re.findall(r'<tr class="mtx"[^>]*>(.*?)</tr>', html, re.S):
-        tds = re.findall(r"<td[^>]*>(.*?)</td>", tr, re.S)
-        if not tds:
-            continue
-        cells = [re.sub(r"<[^>]+>", "", c) for c in tds]
-        day = cells[0].strip()
-        # 天気概況まで揃った日別値行のみ（ヘッダや観測所情報行を除く）。
-        if not day.isdigit() or len(cells) <= max(OBS_COLUMNS):
-            continue
-        rows.append((int(day), cells))
-    return rows
-
-
-def _build_daily_observations(stations: list[tuple[str, str]]) -> None:
-    """気象官署ごとに直近 OBS_MONTHS か月分の日別値ページを取得し、観測所×日の NDJSON に整形する。
-
-    観測値・平年値と対で「実況 vs 平年」の比較ができるよう、平年値テーブルと同じ中核要素
-    （気温・降水量・日照時間・積雪など）に絞る。全要素が欠損の日（未観測の将来日など）は除く。
-    """
-    months = _recent_year_months(OBS_MONTHS)
-    count = 0
-    with DAILY_OBS_PATH.open("w", encoding="utf-8") as out:
-        for prec_no, block_no in stations:
-            for year, month in months:
-                url = (
-                    f"{ETRN_DAILY_S1_URL}?prec_no={prec_no}&block_no={block_no}"
-                    f"&year={year}&month={month}&day=&view="
-                )
-                html = _fetch_text(url)
-                for day, cells in _parse_daily_s1(html):
-                    values = {
-                        column: _obs_value(cells[i], kind)
-                        for i, (column, kind) in OBS_COLUMNS.items()
-                    }
-                    if all(v is None for v in values.values()):
-                        continue
-                    row = {
-                        "block_no": block_no,
-                        "observed_date": f"{year:04d}-{month:02d}-{day:02d}",
-                        **values,
-                    }
-                    out.write(json.dumps(row, ensure_ascii=False) + "\n")
-                    count += 1
-    print(f"  jma_daily_observations.ndjson: {count} rows / {len(stations)} stations")
 
 
 def _monthly_value(cell: str, kind: str):
@@ -1136,6 +1053,13 @@ def _build_monthly_observations(stations: list[tuple[str, str]]) -> None:
                 out.write(json.dumps(row, ensure_ascii=False) + "\n")
                 count += 1
     print(f"  jma_monthly_observations.ndjson: {count} rows / {len(stations)} stations")
+
+
+def _ingest_daily_observations() -> None:
+    """月別観測値のある年から各観測所の観測期間を決め、日別観測値を取得する。"""
+    with MONTHLY_OBS_PATH.open(encoding="utf-8") as f:
+        observed_years = {(row["block_no"], row["year"]) for row in map(json.loads, f)}
+    ingest_daily_observations(observed_years, USER_AGENT, max_minutes=DAILY_OBS_MAX_MINUTES)
 
 
 def _obs_direction(cell: str):
