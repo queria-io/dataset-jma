@@ -1,5 +1,3 @@
-{{ config(materialized='view') }}
-
 -- forecast_datetime は日本標準時のオフセット付き文字列なので、先頭 10 文字が JST の日付になる
 select
     office_code,

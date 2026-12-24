@@ -1,5 +1,3 @@
-{{ config(materialized='view') }}
-
 with stations as (
     select
         block_no,

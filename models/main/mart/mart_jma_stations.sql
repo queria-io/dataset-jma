@@ -1,5 +1,3 @@
-{{ config(materialized='view') }}
-
 select
     station_id,
     name,

@@ -1,5 +1,3 @@
-{{ config(materialized='view') }}
-
 select
     international_id,
     season,
