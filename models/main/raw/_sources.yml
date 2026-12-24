@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: jma_source
+    database: jma
+    schema: _source
+    tables:
+      - name: daily_observations

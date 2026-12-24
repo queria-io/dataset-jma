@@ -1,17 +1,18 @@
 # 気象庁
 
-[気象庁](https://www.jma.go.jp/)が公開している気象・地震のデータを、SQL で検索・集計できるテーブルにしたデータセットです。観測所と予報区のマスタ、短期・週間の天気予報、気象官署の月別（観測開始から）・日別・時別の観測値、アメダスの日別平年値、地震の震源、台風の経路（1951 年〜）、さくらの開花日・満開日（1953 年〜）を収録しています。
+[気象庁](https://www.jma.go.jp/)が公開している気象・地震のデータを、SQL で検索・集計できるテーブルにしたデータセットです。観測所と予報区のマスタ、短期・週間の天気予報、気象官署の月別・日別（観測開始から）と時別の観測値、アメダスの日別平年値、地震の震源、台風の経路（1951 年〜）、さくらの開花日・満開日（1953 年〜）を収録しています。
 
 ## 出典と利用条件
 
-観測所一覧・地域コード・天気予報は非公式の JSON 配信（気象庁サイトが内部利用しているエンドポイント）を、日別平年値は平年値ダウンロードの配布ファイルを、気象官署の観測所一覧・月別観測値・日別観測値・時別観測値は過去の気象データ検索のページを、台風の経路は RSMC 東京・台風センターのベストトラック配布ファイルを、さくらの開花日・満開日は生物季節観測の累年表のページを出典として利用しています。
+観測所一覧・地域コード・天気予報は非公式の JSON 配信（気象庁サイトが内部利用しているエンドポイント）を、日別平年値は平年値ダウンロードの配布ファイルを、気象官署の観測所一覧・月別観測値・時別観測値は過去の気象データ検索のページを、日別観測値は過去の気象データ・ダウンロードの CSV を、台風の経路は RSMC 東京・台風センターのベストトラック配布ファイルを、さくらの開花日・満開日は生物季節観測の累年表のページを出典として利用しています。
 
 - 観測所一覧: https://www.jma.go.jp/bosai/amedas/const/amedastable.json
 - 地域コード: https://www.jma.go.jp/bosai/common/const/area.json
 - 天気予報: https://www.jma.go.jp/bosai/forecast/
 - 震源データ（地震月報 カタログ編）: https://www.data.jma.go.jp/eqev/data/bulletin/hypo.html
 - 日別平年値: https://www.data.jma.go.jp/stats/data/mdrr/normal/index.html （normal_amedas_daily）
-- 気象官署の観測所一覧・月別観測値・日別観測値: https://www.data.jma.go.jp/stats/etrn/index.php （過去の気象データ検索）
+- 気象官署の観測所一覧・月別観測値・時別観測値: https://www.data.jma.go.jp/stats/etrn/index.php （過去の気象データ検索）
+- 気象官署の日別観測値: https://www.data.jma.go.jp/risk/obsdl/ （過去の気象データ・ダウンロード）
 - 台風の経路（ベストトラック）: https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/Besttracks/index.html
 - さくらの開花日・満開日（生物季節観測）: https://www.data.jma.go.jp/sakura/data/index.html
 
@@ -25,7 +26,7 @@
 | `main.mart_jma_areas` | 予報区の地域コード |
 | `main.mart_jma_observation_stations` | 気象官署の一覧 |
 | `main.mart_jma_monthly_observations` | 気象官署の月別観測値（観測開始から） |
-| `main.mart_jma_daily_observations` | 気象官署の日別観測値（直近数か月） |
+| `main.mart_jma_daily_observations` | 気象官署の日別観測値（観測開始から） |
 | `main.mart_jma_hourly_observations` | 気象官署の時別観測値（主要地点の直近数日） |
 | `main.mart_jma_normals_daily` | アメダス観測所の日別平年値（1991〜2020 年） |
 | `main.mart_jma_hypocenters` | 地震の震源 |
@@ -47,6 +48,16 @@ FROM jma.main.mart_jma_daily_observations AS d
 JOIN jma.main.mart_jma_observation_stations AS s USING (block_no)
 WHERE s.station_name = '東京'
 ORDER BY d.observed_date DESC;
+```
+
+東京の 1 月 1 日の昼の天気が「晴」で始まる年の割合を出す:
+
+```sql
+SELECT count(*) AS years, round(avg((d.weather_day LIKE '晴%' OR d.weather_day LIKE '快晴%')::INTEGER) * 100, 1) AS sunny_pct
+FROM jma.main.mart_jma_daily_observations AS d
+JOIN jma.main.mart_jma_observation_stations AS s USING (block_no)
+WHERE s.station_name = '東京' AND month(d.observed_date) = 1 AND day(d.observed_date) = 1
+  AND d.weather_day IS NOT NULL;
 ```
 
 東京の 8 月の平均気温を 10 年ごとに平均する:
@@ -128,17 +139,24 @@ ORDER BY year;
 
 ## main.mart_jma_daily_observations
 
-気象官署の日別観測値（実況値）です。観測所×日ごとに、日平均・日最高・日最低気温、日降水量、日照時間、降雪・最深積雪を持ちます。block_no で mart_jma_observation_stations と結合できます。日別平年値（mart_jma_normals_daily、観測所名で対応づけ）と対にすると「実況 vs 平年」の比較ができます。全国の気象官署を対象に直近数か月分を収録しています（過去月の確定値は変わりません）。観測していない要素や現象のない日（降雪・積雪など）、欠測は NULL です。
+気象官署の日別観測値（実況値）です。観測所×日ごとに、昼と夜の天気、日平均・日最高・日最低気温、日降水量、日照時間、降雪・最深積雪を持ちます。block_no で mart_jma_observation_stations と結合できます。日別平年値（mart_jma_normals_daily、観測所名で対応づけ）と対にすると「実況 vs 平年」の比較ができます。
+
+観測開始から前日までを収録しています。気温は函館の 1873 年、東京の 1875 年が最も古く、開始の時期は観測所と要素によって違います。日照時間は 1961 年から、天気は 1967 年からです。
+
+降水・日照・降雪・積雪の無い日は 0 です。観測していない要素、資料不足値、疑問値、欠測は NULL です。観測所の移転があっても系列はつないだままなので、長期の比較では移転の時期に注意してください。
 
 - block_no: 観測所番号（VARCHAR、気象官署のブロック番号5桁）
 - observed_date: 観測日（DATE、日本標準時）
+- weather_day: 昼の天気（VARCHAR、6〜18 時の天気概況。例 晴後一時曇）
+- weather_night: 夜の天気（VARCHAR、18 時〜翌日 6 時の天気概況）
 - temp_avg_c: 日平均気温（DOUBLE、℃）
 - temp_max_c: 日最高気温（DOUBLE、℃）
 - temp_min_c: 日最低気温（DOUBLE、℃）
-- precipitation_mm: 日降水量の合計（DOUBLE、mm。現象のない日・欠測は NULL）
+- precipitation_mm: 日降水量の合計（DOUBLE、mm。わずかで測れない降水だけの日も 0）
+- has_precipitation: 降水の有無（BOOLEAN、わずかに降った日も true）
 - sunshine_hours: 日照時間（DOUBLE、時間）
-- snowfall_cm: 降雪の合計（INTEGER、cm。現象のない日・観測なしは NULL）
-- snow_depth_cm: 最深積雪（INTEGER、cm。現象のない日・観測なしは NULL）
+- snowfall_cm: 降雪の合計（INTEGER、cm）
+- snow_depth_cm: 最深積雪（INTEGER、cm）
 
 ## main.mart_jma_hourly_observations
 
