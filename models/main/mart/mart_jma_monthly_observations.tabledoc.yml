@@ -1,11 +1,20 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 月別観測値（気象官署、観測開始から）
-description: |-
-  気象官署の月別観測値です。観測所 × 年月ごとに気温（日平均・日最高・日最低の月平均）、降水量・日照時間・降雪の月合計、湿度・風速・海面気圧の月平均を持ちます。
+title:
+  ja: 気象庁 月別観測値（気象官署、観測開始から）
+  en: JMA monthly observations (meteorological observatories, since observations began)
+description:
+  ja: |-
+    気象官署の月別観測値です。観測所 × 年月ごとに気温（日平均・日最高・日最低の月平均）、降水量・日照時間・降雪の月合計、湿度・風速・海面気圧の月平均を持ちます。
 
-  - 観測開始の年から前月までです。東京は 1875 年から、多くの地点は 1880〜1950 年代からです
-  - 資料不足値（"]"）・疑問値・欠測・観測していない要素・現象のない月は NULL です。準正常値（")"）は値として入っています
-  - 観測所の移転があっても系列はつないだままです。長期の比較では移転の時期に注意してください
+    - 観測開始の年から前月までです。東京は 1875 年から、多くの地点は 1880〜1950 年代からです
+    - 資料不足値（"]"）・疑問値・欠測・観測していない要素・現象のない月は NULL です。準正常値（")"）は値として入っています
+    - 観測所の移転があっても系列はつないだままです。長期の比較では移転の時期に注意してください
+  en: |-
+    Monthly observations from meteorological observatories. For each station and month, it has temperature (monthly means of daily mean, maximum, and minimum), monthly totals of precipitation, sunshine duration, and snowfall, and monthly means of humidity, wind speed, and sea-level pressure.
+
+    - Covers from the year observations began to the previous month. Tokyo starts in 1875, and many points start between the 1880s and the 1950s
+    - Values based on insufficient data ("]"), questionable values, missing values, elements that are not observed, and months without the phenomenon are NULL. Quasi-normal values (")") are included as values
+    - Series remain joined even where a station was relocated. Check when relocations happened before making long-term comparisons
 topics:
   - 気象
   - 観測値

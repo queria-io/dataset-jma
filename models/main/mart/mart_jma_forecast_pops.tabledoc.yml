@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 降水確率（短期予報）
-description: |-
-  府県予報区ごとの短期予報の降水確率です。一次細分区域ごと・6 時間ごとの値を持ちます。
+title:
+  ja: 気象庁 降水確率（短期予報）
+  en: JMA probability of precipitation (short-range forecast)
+description:
+  ja: |-
+    府県予報区ごとの短期予報の降水確率です。一次細分区域ごと・6 時間ごとの値を持ちます。
 
-  - ビルド時点の最新の発表だけを持ち、ビルドごとに置き換わります
+    - ビルド時点の最新の発表だけを持ち、ビルドごとに置き換わります
+  en: |-
+    Probability of precipitation in the short-range forecast for each prefectural forecast area. It has values for each primary subdivision area in 6-hour periods.
+
+    - Holds only the latest issuance at build time and is replaced with every build
 topics:
   - 気象
   - 天気予報

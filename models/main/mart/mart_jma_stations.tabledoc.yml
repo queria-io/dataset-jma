@@ -1,6 +1,10 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 観測所一覧（アメダス）
-description: アメダス観測所の一覧です。観測所 ID・名称・緯度経度・標高・観測所種別・観測要素を持ちます。
+title:
+  ja: 気象庁 観測所一覧（アメダス）
+  en: JMA observation station list (AMeDAS)
+description:
+  ja: アメダス観測所の一覧です。観測所 ID・名称・緯度経度・標高・観測所種別・観測要素を持ちます。
+  en: List of AMeDAS stations. It has station ID, name, latitude and longitude, elevation, station type, and observed elements.
 topics:
   - 気象
   - 観測所

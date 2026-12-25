@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 さくらの開花日・満開日（生物季節観測）
-description: |-
-  さくらの開花日と満開日（生物季節観測）です。1953 年以降の地点 × 年の観測日と、平年値からの差を持ちます。
+title:
+  ja: 気象庁 さくらの開花日・満開日（生物季節観測）
+  en: JMA cherry blossom first bloom and full bloom dates (phenological observations)
+description:
+  ja: |-
+    さくらの開花日と満開日（生物季節観測）です。1953 年以降の地点 × 年の観測日と、平年値からの差を持ちます。
 
-  - 標本木の種類は地点と年によって違います（species）
-  - 観測値の無い年は行がありません
+    - 標本木の種類は地点と年によって違います（species）
+    - 観測値の無い年は行がありません
+  en: |-
+    Cherry blossom first bloom and full bloom dates (phenological observations). It has the observed dates by point and year since 1953 and the differences from the climatological normals.
+
+    - The type of specimen tree differs by point and year (species)
+    - Years without an observed value have no row
 topics:
   - さくら
   - 桜

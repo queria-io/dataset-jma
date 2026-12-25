@@ -1,6 +1,10 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 地域コード
-description: 気象庁の予報区の地域コードの階層マスタです。地方・府県予報区・一次細分区域・市町村等のコード・階層・名称・所管気象台・親コードを持ちます。
+title:
+  ja: 気象庁 地域コード
+  en: JMA area codes
+description:
+  ja: 気象庁の予報区の地域コードの階層マスタです。地方・府県予報区・一次細分区域・市町村等のコード・階層・名称・所管気象台・親コードを持ちます。
+  en: Hierarchical master of the area codes of JMA forecast areas. It has the code, hierarchy level, name, responsible meteorological observatory, and parent code of regions, prefectural forecast areas, primary subdivision areas, municipality-level areas, and others.
 topics:
   - 気象
   - 地域コード
