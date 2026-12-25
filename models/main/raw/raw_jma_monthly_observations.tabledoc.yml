@@ -3,26 +3,50 @@ description: 気象官署の月別観測値（過去の気象データ検索の�
 hidden: true
 columns:
   - name: block_no
-    description: 観測所番号（気象官署、5桁のブロック番号）
+    description:
+      ja: 観測所番号（気象官署、5桁のブロック番号）
+      en: Observation station number (meteorological office, 5-digit block number)
   - name: year
-    description: 年
+    description:
+      ja: 年
+      en: Year
   - name: month
-    description: 月
+    description:
+      ja: 月
+      en: Month
   - name: temp_avg_c
-    description: 日平均気温の月平均値（℃）
+    description:
+      ja: 日平均気温の月平均値（℃）
+      en: Monthly mean of daily mean temperature (℃)
   - name: temp_max_avg_c
-    description: 日最高気温の月平均値（℃）
+    description:
+      ja: 日最高気温の月平均値（℃）
+      en: Monthly mean of daily maximum temperature (℃)
   - name: temp_min_avg_c
-    description: 日最低気温の月平均値（℃）
+    description:
+      ja: 日最低気温の月平均値（℃）
+      en: Monthly mean of daily minimum temperature (℃)
   - name: wind_speed_avg_ms
-    description: 平均風速の月平均値（m/s）
+    description:
+      ja: 平均風速の月平均値（m/s）
+      en: Monthly mean of average wind speed (m/s)
   - name: pressure_sea_hpa
-    description: 海面気圧の月平均値（hPa）
+    description:
+      ja: 海面気圧の月平均値（hPa）
+      en: Monthly mean of sea-level pressure (hPa)
   - name: humidity_avg_pct
-    description: 相対湿度の月平均値（%）
+    description:
+      ja: 相対湿度の月平均値（%）
+      en: Monthly mean relative humidity (%)
   - name: sunshine_hours
-    description: 日照時間の月合計（時間）
+    description:
+      ja: 日照時間の月合計（時間）
+      en: Monthly total of sunshine duration (hours)
   - name: precipitation_mm
-    description: 降水量の月合計（mm）
+    description:
+      ja: 降水量の月合計（mm）
+      en: Monthly total of precipitation (mm)
   - name: snowfall_cm
-    description: 降雪の深さの月合計（cm）
+    description:
+      ja: 降雪の深さの月合計（cm）
+      en: Monthly total of snowfall depth (cm)

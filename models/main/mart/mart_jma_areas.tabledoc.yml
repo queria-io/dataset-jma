@@ -14,20 +14,40 @@ sources:
   - area
 columns:
   - name: area_code
-    title: 地域コード
+    title:
+      ja: 地域コード
+      en: Area code
   - name: level
-    title: 階層
+    title:
+      ja: 階層
+      en: Hierarchy level
     description: center / office / class10 / class15 / class20
   - name: name
-    title: 地域名
+    title:
+      ja: 地域名
+      en: Area name
   - name: name_en
-    title: 地域名（英語）
+    title:
+      ja: 地域名（英語）
+      en: Area name (English)
   - name: name_kana
-    title: 地域名（カナ）
-    description: class20（市区町村）のみ
+    title:
+      ja: 地域名（カナ）
+      en: Area name (kana)
+    description:
+      ja: class20（市区町村）のみ
+      en: class20 (municipality) only
   - name: office_name
-    title: 担当気象台名
-    description: center / office のみ
+    title:
+      ja: 担当気象台名
+      en: Responsible meteorological observatory name
+    description:
+      ja: center / office のみ
+      en: center / office only
   - name: parent_code
-    title: 親地域コード
-    description: 上位階層のコード（centerはNULL）
+    title:
+      ja: 親地域コード
+      en: Parent area code
+    description:
+      ja: 上位階層のコード（centerはNULL）
+      en: Code of the parent level (NULL for center)

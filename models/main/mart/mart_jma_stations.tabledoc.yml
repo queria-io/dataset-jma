@@ -14,29 +14,63 @@ sources:
   - amedas
 columns:
   - name: station_id
-    title: 観測所ID
-    description: アメダス番号（5桁）
+    title:
+      ja: 観測所ID
+      en: Observation station ID
+    description:
+      ja: アメダス番号（5桁）
+      en: AMeDAS station number (5 digits)
   - name: name
-    title: 観測所名
+    title:
+      ja: 観測所名
+      en: Observation station name
   - name: name_kana
-    title: 観測所名（カナ）
+    title:
+      ja: 観測所名（カナ）
+      en: Observation station name (kana)
   - name: name_en
-    title: 観測所名（英語）
+    title:
+      ja: 観測所名（英語）
+      en: Observation station name (English)
   - name: lat
-    title: 緯度
-    description: 十進度
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度
+      en: Decimal degrees
   - name: lon
-    title: 経度
-    description: 十進度
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度
+      en: Decimal degrees
   - name: elevation
-    title: 標高
-    description: メートル
+    title:
+      ja: 標高
+      en: Elevation
+    description:
+      ja: メートル
+      en: Meters
   - name: station_type
-    title: 観測所種別
-    description: 気象庁の分類（A〜G）。A/Bが気象官署相当
+    title:
+      ja: 観測所種別
+      en: Observation station type
+    description:
+      ja: 気象庁の分類（A〜G）。A/Bが気象官署相当
+      en: Japan Meteorological Agency classification (A to G). A/B are equivalent to meteorological offices
   - name: is_office
-    title: 気象官署フラグ
-    description: 種別A/B（管区・地方気象台や測候所相当）
+    title:
+      ja: 気象官署フラグ
+      en: Meteorological office flag
+    description:
+      ja: 種別A/B（管区・地方気象台や測候所相当）
+      en: Types A/B (equivalent to regional or local meteorological observatories and weather stations)
   - name: elems
-    title: 観測種目フラグ
-    description: 気象庁仕様の8桁文字列（観測している要素を表す）
+    title:
+      ja: 観測種目フラグ
+      en: Observation element flags
+    description:
+      ja: 気象庁仕様の8桁文字列（観測している要素を表す）
+      en: 8-digit string in the Japan Meteorological Agency specification (indicates the elements observed)

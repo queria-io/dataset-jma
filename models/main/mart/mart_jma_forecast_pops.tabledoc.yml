@@ -21,19 +21,41 @@ sources:
   - forecast
 columns:
   - name: office_code
-    title: 府県予報区コード
-    description: 発表元の府県予報区のコード。mart_jma_areas の level=office と結合できる
+    title:
+      ja: 府県予報区コード
+      en: Prefectural forecast area code
+    description:
+      ja: 発表元の府県予報区のコード。mart_jma_areas の level=office と結合できる
+      en: Code of the issuing prefectural forecast area. Can be joined with level=office in mart_jma_areas
   - name: report_datetime
-    title: 発表日時
-    description: この予報の発表時刻（JST）
+    title:
+      ja: 発表日時
+      en: Announcement date and time
+    description:
+      ja: この予報の発表時刻（JST）
+      en: Issue time of this forecast (JST)
   - name: area_code
-    title: 区域コード
-    description: 一次細分区域（class10）。mart_jma_areasのlevel=class10と結合できる
+    title:
+      ja: 区域コード
+      en: Area code
+    description:
+      ja: 一次細分区域（class10）。mart_jma_areasのlevel=class10と結合できる
+      en: Primary subdivision area (class10). Can be joined with level=class10 in mart_jma_areas
   - name: area_name
-    title: 区域名
+    title:
+      ja: 区域名
+      en: Area name
   - name: forecast_datetime
-    title: 予報対象日時
-    description: 6時間の区切りの開始時刻（JST）。00時・06時・12時・18時のいずれか
+    title:
+      ja: 予報対象日時
+      en: Forecast target date and time
+    description:
+      ja: 6時間の区切りの開始時刻（JST）。00時・06時・12時・18時のいずれか
+      en: Start time of the 6-hour period (JST). One of 00:00, 06:00, 12:00, or 18:00
   - name: pop_pct
-    title: 降水確率
-    description: その6時間に1mm以上の降水がある確率（%）。値の無い区切りはNULL
+    title:
+      ja: 降水確率
+      en: Probability of precipitation
+    description:
+      ja: その6時間に1mm以上の降水がある確率（%）。値の無い区切りはNULL
+      en: Probability (%) of 1mm or more of precipitation in the 6-hour period. NULL for periods without a value

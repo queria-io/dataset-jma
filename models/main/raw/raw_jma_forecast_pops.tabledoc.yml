@@ -3,14 +3,26 @@ description: 府県予報区ごとの短期予報の降水確率（forecast JSON
 hidden: true
 columns:
   - name: office_code
-    description: 府県予報区コード（area.jsonのoffices）
+    description:
+      ja: 府県予報区コード（area.jsonのoffices）
+      en: Prefectural forecast area code (offices in area.json)
   - name: report_datetime
-    description: 発表日時（ISO8601文字列、日本標準時）
+    description:
+      ja: 発表日時（ISO8601文字列、日本標準時）
+      en: Issue date and time (ISO8601 string, Japan Standard Time)
   - name: area_code
-    description: 一次細分区域コード（class10）
+    description:
+      ja: 一次細分区域コード（class10）
+      en: Primary subdivision area code (class10)
   - name: area_name
-    description: 一次細分区域名
+    description:
+      ja: 一次細分区域名
+      en: Primary subdivision area name
   - name: forecast_datetime
-    description: 6時間の区切りの開始日時（ISO8601文字列、日本標準時）
+    description:
+      ja: 6時間の区切りの開始日時（ISO8601文字列、日本標準時）
+      en: Start date and time of the 6-hour period (ISO8601 string, Japan Standard Time)
   - name: pop
-    description: 降水確率（%、文字列。空文字は値なし）
+    description:
+      ja: 降水確率（%、文字列。空文字は値なし）
+      en: Probability of precipitation (%, string. An empty string means no value)

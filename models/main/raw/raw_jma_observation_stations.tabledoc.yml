@@ -3,14 +3,26 @@ description: 気象官署の観測所レジストリ（過去の気象データ�
 hidden: true
 columns:
   - name: block_no
-    description: 観測所番号（気象官署、5桁のブロック番号）
+    description:
+      ja: 観測所番号（気象官署、5桁のブロック番号）
+      en: Observation station number (meteorological office, 5-digit block number)
   - name: prec_no
-    description: 都府県・地方の区分コード
+    description:
+      ja: 都府県・地方の区分コード
+      en: Classification code for the prefecture or region
   - name: station_name
-    description: 観測所名（漢字）
+    description:
+      ja: 観測所名（漢字）
+      en: Observation station name (kanji)
   - name: station_kana
-    description: 観測所名（カナ）
+    description:
+      ja: 観測所名（カナ）
+      en: Observation station name (kana)
   - name: lat
-    description: 緯度（十進度）
+    description:
+      ja: 緯度（十進度）
+      en: Latitude (decimal degrees)
   - name: lon
-    description: 経度（十進度）
+    description:
+      ja: 経度（十進度）
+      en: Longitude (decimal degrees)

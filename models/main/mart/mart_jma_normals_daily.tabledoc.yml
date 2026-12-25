@@ -22,29 +22,63 @@ sources:
   - normal
 columns:
   - name: station_id
-    title: 観測所ID
-    description: アメダス番号（5桁）。mart_jma_stationsと結合できる
+    title:
+      ja: 観測所ID
+      en: Observation station ID
+    description:
+      ja: アメダス番号（5桁）。mart_jma_stationsと結合できる
+      en: AMeDAS station number (5 digits). Can be joined with mart_jma_stations
   - name: month
-    title: 月
+    title:
+      ja: 月
+      en: Month
     description: 1〜12
   - name: day
-    title: 日
-    description: 1〜31（2月は閏日29日まで）
+    title:
+      ja: 日
+      en: Days
+    description:
+      ja: 1〜31（2月は閏日29日まで）
+      en: 1 to 31 (February goes up to the leap day, the 29th)
   - name: temp_avg_c
-    title: 日平均気温の平年値
-    description: 摂氏（℃）
+    title:
+      ja: 日平均気温の平年値
+      en: Normal daily mean temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
   - name: temp_max_c
-    title: 日最高気温の平年値
-    description: 摂氏（℃）
+    title:
+      ja: 日最高気温の平年値
+      en: Normal daily maximum temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
   - name: temp_min_c
-    title: 日最低気温の平年値
-    description: 摂氏（℃）
+    title:
+      ja: 日最低気温の平年値
+      en: Normal daily minimum temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
   - name: sunshine_hours
-    title: 日照時間の平年値
-    description: 時間
+    title:
+      ja: 日照時間の平年値
+      en: Normal sunshine duration
+    description:
+      ja: 時間
+      en: Time
   - name: precipitation_mm
-    title: 降水量の平年値
-    description: ミリメートル（mm）
+    title:
+      ja: 降水量の平年値
+      en: Normal precipitation
+    description:
+      ja: ミリメートル（mm）
+      en: Millimeters (mm)
   - name: snow_depth_cm
-    title: 積雪の深さ（日最大）の平年値
-    description: センチメートル（cm）
+    title:
+      ja: 積雪の深さ（日最大）の平年値
+      en: Normal snow depth (daily maximum)
+    description:
+      ja: センチメートル（cm）
+      en: Centimeters (cm)

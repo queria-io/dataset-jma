@@ -26,46 +26,104 @@ sources:
   - forecast
 columns:
   - name: office_code
-    title: 府県予報区コード
-    description: 発表元の府県予報区のコード。mart_jma_areas の level=office と結合できる
+    title:
+      ja: 府県予報区コード
+      en: Prefectural forecast area code
+    description:
+      ja: 発表元の府県予報区のコード。mart_jma_areas の level=office と結合できる
+      en: Code of the issuing prefectural forecast area. Can be joined with level=office in mart_jma_areas
   - name: report_datetime
-    title: 発表日時
-    description: この予報の発表時刻（JST）
+    title:
+      ja: 発表日時
+      en: Announcement date and time
+    description:
+      ja: この予報の発表時刻（JST）
+      en: Issue time of this forecast (JST)
   - name: station_id
-    title: 観測所ID
-    description: アメダス番号（5桁）。mart_jma_stationsと結合できる
+    title:
+      ja: 観測所ID
+      en: Observation station ID
+    description:
+      ja: アメダス番号（5桁）。mart_jma_stationsと結合できる
+      en: AMeDAS station number (5 digits). Can be joined with mart_jma_stations
   - name: station_name
-    title: 地点名
+    title:
+      ja: 地点名
+      en: Location name
   - name: forecast_date
-    title: 予報対象日
-    description: この予報が対象とする日（JST）
+    title:
+      ja: 予報対象日
+      en: Forecast target date
+    description:
+      ja: この予報が対象とする日（JST）
+      en: Date (JST) that this forecast applies to
   - name: temp_min_c
-    title: 予想最低気温
-    description: 予想最低気温（℃）。予報期間の初日はNULL
+    title:
+      ja: 予想最低気温
+      en: Forecast minimum temperature
+    description:
+      ja: 予想最低気温（℃）。予報期間の初日はNULL
+      en: Forecast minimum temperature (℃). NULL for the first day of the forecast period
   - name: temp_min_lower_c
-    title: 予想最低気温の下限
-    description: 予想最低気温の予測範囲の下端（℃）。予報期間の初日はNULL
+    title:
+      ja: 予想最低気温の下限
+      en: Lower bound of forecast minimum temperature
+    description:
+      ja: 予想最低気温の予測範囲の下端（℃）。予報期間の初日はNULL
+      en: Lower bound of the prediction range of the forecast minimum temperature (℃). NULL for the first day of the forecast period
   - name: temp_min_upper_c
-    title: 予想最低気温の上限
-    description: 予想最低気温の予測範囲の上端（℃）。予報期間の初日はNULL
+    title:
+      ja: 予想最低気温の上限
+      en: Upper bound of forecast minimum temperature
+    description:
+      ja: 予想最低気温の予測範囲の上端（℃）。予報期間の初日はNULL
+      en: Upper bound of the prediction range of the forecast minimum temperature (℃). NULL for the first day of the forecast period
   - name: temp_max_c
-    title: 予想最高気温
-    description: 予想最高気温（℃）。予報期間の初日はNULL
+    title:
+      ja: 予想最高気温
+      en: Forecast maximum temperature
+    description:
+      ja: 予想最高気温（℃）。予報期間の初日はNULL
+      en: Forecast maximum temperature (℃). NULL for the first day of the forecast period
   - name: temp_max_lower_c
-    title: 予想最高気温の下限
-    description: 予想最高気温の予測範囲の下端（℃）。予報期間の初日はNULL
+    title:
+      ja: 予想最高気温の下限
+      en: Lower bound of forecast maximum temperature
+    description:
+      ja: 予想最高気温の予測範囲の下端（℃）。予報期間の初日はNULL
+      en: Lower bound of the prediction range of the forecast maximum temperature (℃). NULL for the first day of the forecast period
   - name: temp_max_upper_c
-    title: 予想最高気温の上限
-    description: 予想最高気温の予測範囲の上端（℃）。予報期間の初日はNULL
+    title:
+      ja: 予想最高気温の上限
+      en: Upper bound of forecast maximum temperature
+    description:
+      ja: 予想最高気温の予測範囲の上端（℃）。予報期間の初日はNULL
+      en: Upper bound of the prediction range of the forecast maximum temperature (℃). NULL for the first day of the forecast period
   - name: normal_temp_min_c
-    title: 最低気温の平年値
-    description: この地点の予報期間の最低気温の平年値（℃）。地点ごとに1つで、日によらず同じ値
+    title:
+      ja: 最低気温の平年値
+      en: Normal minimum temperature
+    description:
+      ja: この地点の予報期間の最低気温の平年値（℃）。地点ごとに1つで、日によらず同じ値
+      en: Normal minimum temperature (℃) for the forecast period at this location. One per location, the same value regardless of the day
   - name: normal_temp_max_c
-    title: 最高気温の平年値
-    description: この地点の予報期間の最高気温の平年値（℃）。地点ごとに1つで、日によらず同じ値
+    title:
+      ja: 最高気温の平年値
+      en: Normal maximum temperature
+    description:
+      ja: この地点の予報期間の最高気温の平年値（℃）。地点ごとに1つで、日によらず同じ値
+      en: Normal maximum temperature (℃) for the forecast period at this location. One per location, the same value regardless of the day
   - name: normal_precip_lower_mm
-    title: 降水量の平年並の下限
-    description: この地点の7日間合計降水量の平年並の範囲の下端（mm）。地点ごとに1つで、日によらず同じ値
+    title:
+      ja: 降水量の平年並の下限
+      en: Lower bound of near-normal precipitation
+    description:
+      ja: この地点の7日間合計降水量の平年並の範囲の下端（mm）。地点ごとに1つで、日によらず同じ値
+      en: Lower bound (mm) of the near-normal range of the 7-day total precipitation at this location. One per location, the same value regardless of the day
   - name: normal_precip_upper_mm
-    title: 降水量の平年並の上限
-    description: この地点の7日間合計降水量の平年並の範囲の上端（mm）。地点ごとに1つで、日によらず同じ値
+    title:
+      ja: 降水量の平年並の上限
+      en: Upper bound of near-normal precipitation
+    description:
+      ja: この地点の7日間合計降水量の平年並の範囲の上端（mm）。地点ごとに1つで、日によらず同じ値
+      en: Upper bound (mm) of the near-normal range of the 7-day total precipitation at this location. One per location, the same value regardless of the day

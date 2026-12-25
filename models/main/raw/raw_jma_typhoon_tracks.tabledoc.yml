@@ -3,38 +3,74 @@ description: 気象庁 台風ベストトラック（事後解析による台風
 hidden: true
 columns:
   - name: international_id
-    description: 国際番号（西暦下2桁 + 年内の通し番号、例 2604）
+    description:
+      ja: 国際番号（西暦下2桁 + 年内の通し番号、例 2604）
+      en: International number (last 2 digits of the calendar year + serial number within the year, e.g., 2604)
   - name: season
-    description: 台風の発生年（国際番号の年）
+    description:
+      ja: 台風の発生年（国際番号の年）
+      en: Year in which the typhoon formed (year of the international number)
   - name: serial_number
-    description: 年内の通し番号（台風何号か）
+    description:
+      ja: 年内の通し番号（台風何号か）
+      en: Sequential number within the year (the typhoon number)
   - name: name
-    description: 国際名（アジア名。命名前の台風はNULL）
+    description:
+      ja: 国際名（アジア名。命名前の台風はNULL）
+      en: International name (Asian name. NULL for typhoons not yet named)
   - name: analysis_time
-    description: 解析時刻（日本標準時、6時間間隔）
+    description:
+      ja: 解析時刻（日本標準時、6時間間隔）
+      en: Analysis time (Japan Standard Time, 6-hour intervals)
   - name: analysis_time_utc
-    description: 解析時刻（協定世界時）
+    description:
+      ja: 解析時刻（協定世界時）
+      en: Analysis time (Coordinated Universal Time)
   - name: grade_code
-    description: 階級コード（2:熱帯低気圧 3:台風TS 4:台風STS 5:台風TY 6:温帯低気圧 7:責任領域に入った直後 9:TS以上の熱帯低気圧）
+    description:
+      ja: 階級コード（2:熱帯低気圧 3:台風TS 4:台風STS 5:台風TY 6:温帯低気圧 7:責任領域に入った直後 9:TS以上の熱帯低気圧）
+      en: 'Grade code (2: tropical depression, 3: typhoon TS, 4: typhoon STS, 5: typhoon TY, 6: extratropical cyclone, 7: just after entering the area of responsibility, 9: tropical cyclone of TS intensity or higher)'
   - name: latitude
-    description: 中心の緯度（十進度）
+    description:
+      ja: 中心の緯度（十進度）
+      en: Latitude of the center (decimal degrees)
   - name: longitude
-    description: 中心の経度（十進度）。日付変更線を越えた場合は180を超える値になる
+    description:
+      ja: 中心の経度（十進度）。日付変更線を越えた場合は180を超える値になる
+      en: Longitude of the center (decimal degrees). Values exceed 180 when the International Date Line is crossed
   - name: central_pressure_hpa
-    description: 中心気圧（hPa）
+    description:
+      ja: 中心気圧（hPa）
+      en: Central pressure (hPa)
   - name: max_wind_speed_kt
-    description: 最大風速（ノット）。1977年より前と、熱帯低気圧・温帯低気圧の期間はNULL
+    description:
+      ja: 最大風速（ノット）。1977年より前と、熱帯低気圧・温帯低気圧の期間はNULL
+      en: Maximum wind speed (knots). NULL before 1977 and during tropical depression and extratropical cyclone periods
   - name: wind50_direction_code
-    description: 暴風域（50ノット以上）の長径方向コード（0:なし 1:北東 2:東 3:南東 4:南 5:南西 6:西 7:北西 8:北 9:同心円）
+    description:
+      ja: 暴風域（50ノット以上）の長径方向コード（0:なし 1:北東 2:東 3:南東 4:南 5:南西 6:西 7:北西 8:北 9:同心円）
+      en: 'Direction code of the longest radius of the storm area (50 knots or more) (0: none, 1: northeast, 2: east, 3: southeast, 4: south, 5: southwest, 6: west, 7: northwest, 8: north, 9: concentric circle)'
   - name: wind50_longest_radius_nm
-    description: 暴風域の長径（海里）。1977年より前はNULL
+    description:
+      ja: 暴風域の長径（海里）。1977年より前はNULL
+      en: Longest radius of the storm area (nautical miles). NULL before 1977
   - name: wind50_shortest_radius_nm
-    description: 暴風域の短径（海里）
+    description:
+      ja: 暴風域の短径（海里）
+      en: Shortest radius of the storm area (nautical miles)
   - name: wind30_direction_code
-    description: 強風域（30ノット以上）の長径方向コード（コード体系は暴風域と同じ）
+    description:
+      ja: 強風域（30ノット以上）の長径方向コード（コード体系は暴風域と同じ）
+      en: Direction code of the longest radius of the strong wind area (30 knots or more) (same code system as the storm area)
   - name: wind30_longest_radius_nm
-    description: 強風域の長径（海里）。1977年より前はNULL
+    description:
+      ja: 強風域の長径（海里）。1977年より前はNULL
+      en: Longest radius of the strong wind area (nautical miles). NULL before 1977
   - name: wind30_shortest_radius_nm
-    description: 強風域の短径（海里）
+    description:
+      ja: 強風域の短径（海里）
+      en: Shortest radius of the strong wind area (nautical miles)
   - name: is_landfall
-    description: 解析時刻から1時間以内に日本の陸地へ上陸・通過したか。フラグが付くのは1991年以降の台風だけ
+    description:
+      ja: 解析時刻から1時間以内に日本の陸地へ上陸・通過したか。フラグが付くのは1991年以降の台風だけ
+      en: Whether the typhoon made landfall on or passed over land in Japan within 1 hour of the analysis time. The flag is set only for typhoons from 1991 onward
