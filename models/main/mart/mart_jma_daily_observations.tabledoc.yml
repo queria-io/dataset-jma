@@ -1,12 +1,22 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 日別観測値（気象官署）
-description: |-
-  気象官署の日別観測値です。観測所 × 日ごとに昼と夜の天気、日平均・日最高・日最低気温、日降水量、日照時間、降雪・最深積雪を持ちます。
+title:
+  ja: 気象庁 日別観測値（気象官署）
+  en: JMA daily observations (meteorological observatories)
+description:
+  ja: |-
+    気象官署の日別観測値です。観測所 × 日ごとに昼と夜の天気、日平均・日最高・日最低気温、日降水量、日照時間、降雪・最深積雪を持ちます。
 
-  - 観測開始から前日までです。気温は函館の 1873 年、東京の 1875 年が最も古く、開始の時期は観測所によって違います
-  - 日照時間は 1961 年から、天気は 1967 年からです。天気は、目視の観測を終えた観測所では途中までです
-  - 降水・日照・降雪・積雪の無い日は 0 です。観測していない要素、資料不足値、疑問値、欠測は NULL です
-  - 観測所の移転があっても系列はつないだままです。長期の比較では移転の時期に注意してください
+    - 観測開始から前日までです。気温は函館の 1873 年、東京の 1875 年が最も古く、開始の時期は観測所によって違います
+    - 日照時間は 1961 年から、天気は 1967 年からです。天気は、目視の観測を終えた観測所では途中までです
+    - 降水・日照・降雪・積雪の無い日は 0 です。観測していない要素、資料不足値、疑問値、欠測は NULL です
+    - 観測所の移転があっても系列はつないだままです。長期の比較では移転の時期に注意してください
+  en: |-
+    Daily observations from meteorological observatories. For each station and day, it has daytime and nighttime weather, daily mean, maximum, and minimum temperature, daily precipitation, sunshine duration, and snowfall and maximum snow depth.
+
+    - Covers from the start of observations to the previous day. The oldest temperature records are from 1873 in Hakodate and 1875 in Tokyo, and the start date differs by station
+    - Sunshine duration is available from 1961 and weather from 1967. At stations that have ended visual observation, weather stops partway through the period
+    - Days without precipitation, sunshine, snowfall, or snow cover are 0. Elements that are not observed, values based on insufficient data, questionable values, and missing values are NULL
+    - Series remain joined even where a station was relocated. Check when relocations happened before making long-term comparisons
 topics:
   - 気象
   - 天気

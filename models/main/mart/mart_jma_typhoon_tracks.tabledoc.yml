@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 台風経路（ベストトラック）
-description: |-
-  台風の経路（ベストトラック）です。1951 年以降の台風の 6 時間ごとの中心位置・中心気圧・最大風速・暴風域と強風域の半径・日本への上陸と通過を持ちます。
+title:
+  ja: 気象庁 台風経路（ベストトラック）
+  en: JMA typhoon tracks (best track)
+description:
+  ja: |-
+    台風の経路（ベストトラック）です。1951 年以降の台風の 6 時間ごとの中心位置・中心気圧・最大風速・暴風域と強風域の半径・日本への上陸と通過を持ちます。
 
-  - 上陸・通過のフラグ（is_landfall）は 1991 年以降の台風だけに付きます
+    - 上陸・通過のフラグ（is_landfall）は 1991 年以降の台風だけに付きます
+  en: |-
+    Typhoon tracks (best track). For typhoons since 1951, it has the 6-hourly center position, central pressure, maximum wind speed, radii of the storm area and gale area, and landfall on and passage over Japan.
+
+    - The landfall and passage flag (is_landfall) is set only for typhoons from 1991 onward
 topics:
   - 台風
   - 経路

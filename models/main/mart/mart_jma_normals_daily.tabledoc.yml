@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 日別平年値（アメダス）
-description: |-
-  アメダス観測所の日別平年値（1991〜2020 年の平均）です。観測所 × 月日ごとに気温・日照時間・降水量・積雪の深さを持ちます。
+title:
+  ja: 気象庁 日別平年値（アメダス）
+  en: JMA daily climatological normals (AMeDAS)
+description:
+  ja: |-
+    アメダス観測所の日別平年値（1991〜2020 年の平均）です。観測所 × 月日ごとに気温・日照時間・降水量・積雪の深さを持ちます。
 
-  - 2 月は 29 日まで持ちます
+    - 2 月は 29 日まで持ちます
+  en: |-
+    Daily climatological normals (1991 to 2020 averages) for AMeDAS stations. For each station and calendar day, it has temperature, sunshine duration, precipitation, and snow depth.
+
+    - February has values through the 29th
 topics:
   - 気象
   - 平年値

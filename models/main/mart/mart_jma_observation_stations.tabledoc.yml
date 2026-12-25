@@ -1,9 +1,16 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 観測所（気象官署）
-description: |-
-  日別・時別の観測値を観測している気象官署の一覧です。ブロック番号・地点名・緯度経度を持ちます。
+title:
+  ja: 気象庁 観測所（気象官署）
+  en: JMA observation stations (meteorological observatories)
+description:
+  ja: |-
+    日別・時別の観測値を観測している気象官署の一覧です。ブロック番号・地点名・緯度経度を持ちます。
 
-  - アメダス観測所（mart_jma_stations）とは番号の体系が違います。両者は地点名で対応づけてください
+    - アメダス観測所（mart_jma_stations）とは番号の体系が違います。両者は地点名で対応づけてください
+  en: |-
+    List of the meteorological observatories that make daily and hourly observations. It has block number, point name, and latitude and longitude.
+
+    - The numbering system differs from that of AMeDAS stations (mart_jma_stations). Match the two by point name
 topics:
   - 気象
   - 観測所

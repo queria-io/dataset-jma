@@ -1,6 +1,10 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 震源データ
-description: 地震月報（カタログ編）の震源です。1 行が 1 地震で、発生日時・震央の緯度経度・深さ・マグニチュード・震央地名・最大震度を持ちます。
+title:
+  ja: 気象庁 震源データ
+  en: JMA hypocenter data
+description:
+  ja: 地震月報（カタログ編）の震源です。1 行が 1 地震で、発生日時・震央の緯度経度・深さ・マグニチュード・震央地名・最大震度を持ちます。
+  en: Hypocenters from the Seismological Bulletin of Japan. Each row is one earthquake, with the date and time of occurrence, epicenter latitude and longitude, depth, magnitude, epicenter region name, and maximum seismic intensity.
 topics:
   - 地震
   - 震源

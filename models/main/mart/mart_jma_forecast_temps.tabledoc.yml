@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 予想気温（短期予報）
-description: |-
-  府県予報区ごとの短期予報の地点別の予想気温です。地点はアメダスの観測所です。
+title:
+  ja: 気象庁 予想気温（短期予報）
+  en: JMA forecast temperatures (short-range forecast)
+description:
+  ja: |-
+    府県予報区ごとの短期予報の地点別の予想気温です。地点はアメダスの観測所です。
 
-  - 17 時の発表では、翌日 0 時の値が朝の最低気温、9 時の値が日中の最高気温です
-  - ビルド時点の最新の発表だけを持ち、ビルドごとに置き換わります
+    - 17 時の発表では、翌日 0 時の値が朝の最低気温、9 時の値が日中の最高気温です
+    - ビルド時点の最新の発表だけを持ち、ビルドごとに置き換わります
+  en: |-
+    Forecast temperatures by point in the short-range forecast for each prefectural forecast area. The points are AMeDAS stations.
+
+    - In the 17:00 issuance, the value for 00:00 of the next day is the morning minimum temperature and the value for 09:00 is the daytime maximum temperature
+    - Holds only the latest issuance at build time and is replaced with every build
 topics:
   - 気象
   - 天気予報

@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 週間予報の予想気温
-description: |-
-  週間予報の地点別の予想最低気温・最高気温と予測範囲（7 日分）です。平年値と 7 日間合計降水量の平年並の範囲も持ちます。
+title:
+  ja: 気象庁 週間予報の予想気温
+  en: JMA forecast temperatures in the one-week forecast
+description:
+  ja: |-
+    週間予報の地点別の予想最低気温・最高気温と予測範囲（7 日分）です。平年値と 7 日間合計降水量の平年並の範囲も持ちます。
 
-  - 初日の予想気温と予測範囲は NULL です
-  - ビルド時点の最新の発表だけを持ち、ビルドごとに置き換わります
+    - 初日の予想気温と予測範囲は NULL です
+    - ビルド時点の最新の発表だけを持ち、ビルドごとに置き換わります
+  en: |-
+    Forecast minimum and maximum temperatures and their predicted ranges (7 days) by point in the one-week forecast. It also has climatological normals and the near-normal range of 7-day total precipitation.
+
+    - The forecast temperatures and predicted ranges of the first day are NULL
+    - Holds only the latest issuance at build time and is replaced with every build
 topics:
   - 気象
   - 天気予報

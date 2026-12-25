@@ -1,10 +1,18 @@
 $schema: https://tabledoc.queria.io/schemas/table/v1.json
-title: 気象庁 週間天気予報
-description: |-
-  府県予報区ごとの週間天気予報です。7 日分の天気・降水確率・信頼度を区域 × 日ごとに持ちます。
+title:
+  ja: 気象庁 週間天気予報
+  en: JMA one-week weather forecasts
+description:
+  ja: |-
+    府県予報区ごとの週間天気予報です。7 日分の天気・降水確率・信頼度を区域 × 日ごとに持ちます。
 
-  - 初日の降水確率と、初日・2 日目の信頼度は NULL です
-  - ビルド時点の最新の発表だけを持ち、ビルドごとに置き換わります
+    - 初日の降水確率と、初日・2 日目の信頼度は NULL です
+    - ビルド時点の最新の発表だけを持ち、ビルドごとに置き換わります
+  en: |-
+    One-week weather forecasts for each prefectural forecast area. It has 7 days of weather, probability of precipitation, and reliability by area and day.
+
+    - The probability of precipitation of the first day and the reliability of the first and second days are NULL
+    - Holds only the latest issuance at build time and is replaced with every build
 topics:
   - 気象
   - 天気予報

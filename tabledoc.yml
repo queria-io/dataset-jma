@@ -1,10 +1,17 @@
 $schema: https://tabledoc.queria.io/schemas/dataset/v1.json
 name: jma
-title: 気象庁 気象データ
-description: |-
-  気象庁の観測所と予報区のマスタ、短期・週間の天気予報、気象官署の月別・日別（観測開始から）と時別の観測値、アメダスの日別平年値、地震の震源、台風の経路（1951 年〜）、さくらの開花日・満開日（1953 年〜）です。
+title:
+  ja: 気象庁 気象データ
+  en: JMA meteorological data
+description:
+  ja: |-
+    気象庁の観測所と予報区のマスタ、短期・週間の天気予報、気象官署の月別・日別（観測開始から）と時別の観測値、アメダスの日別平年値、地震の震源、台風の経路（1951 年〜）、さくらの開花日・満開日（1953 年〜）です。
 
-  出典：気象庁（気象庁ホームページ利用規約に準拠）。
+    出典：気象庁（気象庁ホームページ利用規約に準拠）。
+  en: |-
+    Master data of Japan Meteorological Agency (JMA) observation stations and forecast areas, short-range and one-week weather forecasts, monthly, daily (since observations began), and hourly observations from meteorological observatories, daily AMeDAS climatological normals, earthquake hypocenters, typhoon tracks (since 1951), and cherry blossom first bloom and full bloom dates (since 1953).
+
+    Source: Japan Meteorological Agency (in accordance with the JMA website terms of use).
 image: cover.png
 topics:
   - 気象
@@ -84,4 +91,6 @@ spatial_coverage:
 update_frequency: monthly
 schemas:
   - name: main
-    title: メイン
+    title:
+      ja: メイン
+      en: Main
