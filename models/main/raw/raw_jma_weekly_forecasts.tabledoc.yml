@@ -3,18 +3,34 @@ description: 府県予報区ごとの週間天気予報（forecast JSONの2要�
 hidden: true
 columns:
   - name: office_code
-    description: 府県予報区コード（area.jsonのoffices）
+    description:
+      ja: 府県予報区コード（area.jsonのoffices）
+      en: Prefectural forecast area code (offices in area.json)
   - name: report_datetime
-    description: 発表日時（ISO8601文字列、日本標準時）
+    description:
+      ja: 発表日時（ISO8601文字列、日本標準時）
+      en: Issue date and time (ISO8601 string, Japan Standard Time)
   - name: area_code
-    description: 週間予報の区域コード
+    description:
+      ja: 週間予報の区域コード
+      en: Area code of the weekly forecast
   - name: area_name
-    description: 週間予報の区域名
+    description:
+      ja: 週間予報の区域名
+      en: Area name of the weekly forecast
   - name: forecast_datetime
-    description: 予報対象日（ISO8601文字列、日本標準時の0時）
+    description:
+      ja: 予報対象日（ISO8601文字列、日本標準時の0時）
+      en: Forecast target date (ISO8601 string, 00:00 Japan Standard Time)
   - name: weather_code
-    description: 天気予報コード
+    description:
+      ja: 天気予報コード
+      en: Weather forecast code
   - name: pop
-    description: 日ごとの降水確率（%、予報期間の初日は空文字）
+    description:
+      ja: 日ごとの降水確率（%、予報期間の初日は空文字）
+      en: Daily probability of precipitation (%; empty string on the first day of the forecast period)
   - name: reliability
-    description: 予報の信頼度（A/B/C、予報期間の初日と2日目は空文字）
+    description:
+      ja: 予報の信頼度（A/B/C、予報期間の初日と2日目は空文字）
+      en: Forecast reliability (A/B/C; empty string on the first and second days of the forecast period)

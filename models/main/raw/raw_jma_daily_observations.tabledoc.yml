@@ -3,50 +3,98 @@ description: 気象官署の日別観測値（過去の気象データ・ダウ�
 hidden: true
 columns:
   - name: block_no
-    description: 観測所番号（気象官署、5桁のブロック番号）
+    description:
+      ja: 観測所番号（気象官署、5桁のブロック番号）
+      en: Observation station number (meteorological office, 5-digit block number)
   - name: observed_date
-    description: 観測日
+    description:
+      ja: 観測日
+      en: Observation date
   - name: precipitation_mm
-    description: 日降水量の合計（mm）
+    description:
+      ja: 日降水量の合計（mm）
+      en: Daily total precipitation (mm)
   - name: precipitation_mm_none
-    description: 日降水量の合計の現象が無かったか
+    description:
+      ja: 日降水量の合計の現象が無かったか
+      en: Whether there was no phenomenon for the daily total precipitation
   - name: precipitation_mm_quality
-    description: 日降水量の合計の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+    description:
+      ja: 日降水量の合計の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+      en: 'Quality information for the daily total precipitation (8: normal value 5: quasi-normal value 4: insufficient data value 2: doubtful value 1: missing 0: not observed or not compiled)'
   - name: temp_avg_c
-    description: 日平均気温（℃）
+    description:
+      ja: 日平均気温（℃）
+      en: Daily mean temperature (℃)
   - name: temp_avg_c_quality
-    description: 日平均気温の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+    description:
+      ja: 日平均気温の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+      en: 'Quality information for the daily mean temperature (8: normal value 5: quasi-normal value 4: insufficient data value 2: doubtful value 1: missing 0: not observed or not compiled)'
   - name: temp_max_c
-    description: 日最高気温（℃）
+    description:
+      ja: 日最高気温（℃）
+      en: Daily maximum temperature (℃)
   - name: temp_max_c_quality
-    description: 日最高気温の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+    description:
+      ja: 日最高気温の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+      en: 'Quality information for the daily maximum temperature (8: normal value 5: quasi-normal value 4: insufficient data value 2: doubtful value 1: missing 0: not observed or not compiled)'
   - name: temp_min_c
-    description: 日最低気温（℃）
+    description:
+      ja: 日最低気温（℃）
+      en: Daily minimum temperature (℃)
   - name: temp_min_c_quality
-    description: 日最低気温の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+    description:
+      ja: 日最低気温の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+      en: 'Quality information for the daily minimum temperature (8: normal value 5: quasi-normal value 4: insufficient data value 2: doubtful value 1: missing 0: not observed or not compiled)'
   - name: sunshine_hours
-    description: 日照時間（時間）
+    description:
+      ja: 日照時間（時間）
+      en: Sunshine duration (hours)
   - name: sunshine_hours_none
-    description: 日照時間の現象が無かったか
+    description:
+      ja: 日照時間の現象が無かったか
+      en: Whether there was no phenomenon for the sunshine duration
   - name: sunshine_hours_quality
-    description: 日照時間の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+    description:
+      ja: 日照時間の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+      en: 'Quality information for the sunshine duration (8: normal value 5: quasi-normal value 4: insufficient data value 2: doubtful value 1: missing 0: not observed or not compiled)'
   - name: snowfall_cm
-    description: 降雪の合計（cm）
+    description:
+      ja: 降雪の合計（cm）
+      en: Total snowfall (cm)
   - name: snowfall_cm_none
-    description: 降雪の合計の現象が無かったか
+    description:
+      ja: 降雪の合計の現象が無かったか
+      en: Whether there was no phenomenon for the total snowfall
   - name: snowfall_cm_quality
-    description: 降雪の合計の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+    description:
+      ja: 降雪の合計の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+      en: 'Quality information for the total snowfall (8: normal value 5: quasi-normal value 4: insufficient data value 2: doubtful value 1: missing 0: not observed or not compiled)'
   - name: snow_depth_cm
-    description: 最深積雪（cm）
+    description:
+      ja: 最深積雪（cm）
+      en: Maximum snow depth (cm)
   - name: snow_depth_cm_none
-    description: 最深積雪の現象が無かったか
+    description:
+      ja: 最深積雪の現象が無かったか
+      en: Whether there was no phenomenon for the maximum snow depth
   - name: snow_depth_cm_quality
-    description: 最深積雪の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+    description:
+      ja: 最深積雪の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+      en: 'Quality information for the maximum snow depth (8: normal value 5: quasi-normal value 4: insufficient data value 2: doubtful value 1: missing 0: not observed or not compiled)'
   - name: weather_day
-    description: 昼（6〜18 時）の天気概況
+    description:
+      ja: 昼（6〜18 時）の天気概況
+      en: Daytime (6:00 to 18:00) weather summary
   - name: weather_day_quality
-    description: 昼の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+    description:
+      ja: 昼の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+      en: 'Daytime quality information (8: normal value 5: quasi-normal value 4: insufficient data value 2: doubtful value 1: missing 0: not observed or not compiled)'
   - name: weather_night
-    description: 夜（18 時〜翌日 6 時）の天気概況
+    description:
+      ja: 夜（18 時〜翌日 6 時）の天気概況
+      en: Nighttime (18:00 to 6:00 the next day) weather summary
   - name: weather_night_quality
-    description: 夜の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+    description:
+      ja: 夜の品質情報（8:正常値 5:準正常値 4:資料不足値 2:疑問値 1:欠測 0:観測・統計していない）
+      en: 'Nighttime quality information (8: normal value 5: quasi-normal value 4: insufficient data value 2: doubtful value 1: missing 0: not observed or not compiled)'

@@ -14,52 +14,118 @@ sources:
   - hypo
 columns:
   - name: origin_time
-    title: 震源時
-    description: オリジンタイム（日本標準時）
+    title:
+      ja: 震源時
+      en: Origin time
+    description:
+      ja: オリジンタイム（日本標準時）
+      en: Origin time (Japan Standard Time)
   - name: latitude
-    title: 緯度
-    description: 震央の緯度（十進度）
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 震央の緯度（十進度）
+      en: Latitude of the epicenter (decimal degrees)
   - name: longitude
-    title: 経度
-    description: 震央の経度（十進度）
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 震央の経度（十進度）
+      en: Longitude of the epicenter (decimal degrees)
   - name: depth_km
-    title: 深さ
-    description: 震源の深さ（km）
+    title:
+      ja: 深さ
+      en: Depth
+    description:
+      ja: 震源の深さ（km）
+      en: Depth of the hypocenter (km)
   - name: magnitude
-    title: マグニチュード
-    description: マグニチュード1（気象庁マグニチュード等）。求まらなかった場合はNULL
+    title:
+      ja: マグニチュード
+      en: Magnitude
+    description:
+      ja: マグニチュード1（気象庁マグニチュード等）。求まらなかった場合はNULL
+      en: Magnitude 1 (such as JMA magnitude). NULL if it could not be determined
   - name: magnitude_type
-    title: マグニチュード種別
-    description: J/D/d/V/v（気象庁）、W（モーメント）、B/S（他機関）
+    title:
+      ja: マグニチュード種別
+      en: Magnitude type
+    description:
+      ja: J/D/d/V/v（気象庁）、W（モーメント）、B/S（他機関）
+      en: J/D/d/V/v (Japan Meteorological Agency), W (moment), B/S (other agencies)
   - name: magnitude2
-    title: マグニチュード2
-    description: 第2のマグニチュード（求まらなかった場合はNULL）
+    title:
+      ja: マグニチュード2
+      en: Magnitude 2
+    description:
+      ja: 第2のマグニチュード（求まらなかった場合はNULL）
+      en: Second magnitude (NULL if it could not be determined)
   - name: magnitude2_type
-    title: マグニチュード2種別
+    title:
+      ja: マグニチュード2種別
+      en: Magnitude 2 type
   - name: region
-    title: 震央地名
-    description: 気象庁の震央地名（英字）
+    title:
+      ja: 震央地名
+      en: Epicenter region name
+    description:
+      ja: 気象庁の震央地名（英字）
+      en: JMA epicenter region name (in Latin letters)
   - name: record_source
-    title: 震源決定機関
-    description: 気象庁 / USGS / 国際機関
+    title:
+      ja: 震源決定機関
+      en: Hypocenter determination agency
+    description:
+      ja: 気象庁 / USGS / 国際機関
+      en: '"気象庁" (Japan Meteorological Agency) / USGS / "国際機関" (international organization)'
   - name: record_type
-    title: レコード種別
-    description: J:気象庁 / U:USGS / I:その他国際機関
+    title:
+      ja: レコード種別
+      en: Record type
+    description:
+      ja: J:気象庁 / U:USGS / I:その他国際機関
+      en: 'J: Japan Meteorological Agency / U: USGS / I: other international organizations'
   - name: subtype_code
-    title: 震源補助情報コード
-    description: 1:通常地震 2:他機関依存 3:人工地震 4:噴火に伴う地震動等 5:低周波イベント
+    title:
+      ja: 震源補助情報コード
+      en: Hypocenter supplementary information code
+    description:
+      ja: 1:通常地震 2:他機関依存 3:人工地震 4:噴火に伴う地震動等 5:低周波イベント
+      en: '1: ordinary earthquake 2: dependent on other agencies 3: artificial earthquake 4: ground motion, etc. associated with eruption 5: low-frequency event'
   - name: subtype
-    title: 震源補助情報
-    description: 震源補助情報コードの名称
+    title:
+      ja: 震源補助情報
+      en: Hypocenter supplementary information
+    description:
+      ja: 震源補助情報コードの名称
+      en: Name of the hypocenter auxiliary information code
   - name: max_intensity_code
-    title: 最大震度コード
-    description: 1〜7、A:5弱、B:5強、C:6弱、D:6強 ほか
+    title:
+      ja: 最大震度コード
+      en: Maximum seismic intensity code
+    description:
+      ja: 1〜7、A:5弱、B:5強、C:6弱、D:6強 ほか
+      en: '1 to 7, A: 5 Lower, B: 5 Upper, C: 6 Lower, D: 6 Upper, and others'
   - name: max_intensity
-    title: 最大震度
-    description: 最大震度コードの名称（震度1〜震度7、震度5弱〜震度6強）
+    title:
+      ja: 最大震度
+      en: Maximum seismic intensity
+    description:
+      ja: 最大震度コードの名称（震度1〜震度7、震度5弱〜震度6強）
+      en: Name of the maximum seismic intensity code (震度1 to 震度7 (intensity 1 to 7), 震度5弱 to 震度6強 (intensity 5 Lower to 6 Upper))
   - name: station_count
-    title: 使用観測点数
-    description: 震源決定に使用した観測点の数
+    title:
+      ja: 使用観測点数
+      en: Number of observation points used
+    description:
+      ja: 震源決定に使用した観測点の数
+      en: Number of observation stations used to determine the hypocenter
   - name: hypocenter_flag
-    title: 震源決定フラグ
-    description: K:気象庁震源 S:参考震源 k/s:簡易 A/a:自動 N:震源固定等 F:遠地
+    title:
+      ja: 震源決定フラグ
+      en: Hypocenter determination flag
+    description:
+      ja: K:気象庁震源 S:参考震源 k/s:簡易 A/a:自動 N:震源固定等 F:遠地
+      en: 'K: JMA hypocenter S: reference hypocenter k/s: simplified A/a: automatic N: fixed hypocenter, etc. F: distant earthquake'

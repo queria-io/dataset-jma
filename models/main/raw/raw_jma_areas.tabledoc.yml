@@ -3,16 +3,30 @@ description: 気象庁の地域コード（area.json）の生データ
 hidden: true
 columns:
   - name: area_code
-    description: 地域コード
+    description:
+      ja: 地域コード
+      en: Area code
   - name: level
-    description: 階層（center/office/class10/class15/class20）
+    description:
+      ja: 階層（center/office/class10/class15/class20）
+      en: Level (center/office/class10/class15/class20)
   - name: name
-    description: 地域名
+    description:
+      ja: 地域名
+      en: Area name
   - name: name_en
-    description: 地域名（英語）
+    description:
+      ja: 地域名（英語）
+      en: Area name (English)
   - name: name_kana
-    description: 地域名（カナ、class20のみ）
+    description:
+      ja: 地域名（カナ、class20のみ）
+      en: Area name (kana, class20 only)
   - name: office_name
-    description: 担当気象台名（center/officeのみ）
+    description:
+      ja: 担当気象台名（center/officeのみ）
+      en: Name of the responsible meteorological observatory (center/office only)
   - name: parent_code
-    description: 親地域コード
+    description:
+      ja: 親地域コード
+      en: Parent area code

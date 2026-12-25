@@ -30,39 +30,87 @@ sources:
   - etrn
 columns:
   - name: block_no
-    title: 観測所番号
-    description: 気象官署のブロック番号（5桁）。mart_jma_observation_stationsと結合できる
+    title:
+      ja: 観測所番号
+      en: Observation station number
+    description:
+      ja: 気象官署のブロック番号（5桁）。mart_jma_observation_stationsと結合できる
+      en: Block number of the meteorological office (5 digits). Can be joined with mart_jma_observation_stations
   - name: year
-    title: 年
+    title:
+      ja: 年
+      en: Year
   - name: month
-    title: 月
+    title:
+      ja: 月
+      en: Month
   - name: month_start
-    title: 月の初日
-    description: 年と月から作った日付（その月の1日）
+    title:
+      ja: 月の初日
+      en: First day of month
+    description:
+      ja: 年と月から作った日付（その月の1日）
+      en: Date built from year and month (the 1st of the month)
   - name: temp_avg_c
-    title: 月平均気温
-    description: 日平均気温の月平均値（℃）
+    title:
+      ja: 月平均気温
+      en: Monthly mean temperature
+    description:
+      ja: 日平均気温の月平均値（℃）
+      en: Monthly mean of daily mean temperature (℃)
   - name: temp_max_avg_c
-    title: 日最高気温の月平均
-    description: 摂氏（℃）
+    title:
+      ja: 日最高気温の月平均
+      en: Monthly mean of daily maximum temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
   - name: temp_min_avg_c
-    title: 日最低気温の月平均
-    description: 摂氏（℃）
+    title:
+      ja: 日最低気温の月平均
+      en: Monthly mean of daily minimum temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
   - name: precipitation_mm
-    title: 月降水量
-    description: 合計（mm）
+    title:
+      ja: 月降水量
+      en: Monthly precipitation
+    description:
+      ja: 合計（mm）
+      en: Total (mm)
   - name: sunshine_hours
-    title: 月間日照時間
-    description: 合計（時間）
+    title:
+      ja: 月間日照時間
+      en: Monthly sunshine duration
+    description:
+      ja: 合計（時間）
+      en: Total (hours)
   - name: snowfall_cm
-    title: 月間降雪量
-    description: 降雪の深さの合計（cm）。降雪を観測していない地点・現象のない月はNULL
+    title:
+      ja: 月間降雪量
+      en: Monthly snowfall
+    description:
+      ja: 降雪の深さの合計（cm）。降雪を観測していない地点・現象のない月はNULL
+      en: Total snowfall depth (cm). NULL for stations that do not observe snowfall and for months without the phenomenon
   - name: humidity_avg_pct
-    title: 平均湿度
-    description: 相対湿度の月平均値（%）
+    title:
+      ja: 平均湿度
+      en: Mean humidity
+    description:
+      ja: 相対湿度の月平均値（%）
+      en: Monthly mean relative humidity (%)
   - name: wind_speed_avg_ms
-    title: 平均風速
-    description: 月平均値（m/s）
+    title:
+      ja: 平均風速
+      en: Mean wind speed
+    description:
+      ja: 月平均値（m/s）
+      en: Monthly mean (m/s)
   - name: pressure_sea_hpa
-    title: 海面気圧
-    description: 月平均値（hPa）
+    title:
+      ja: 海面気圧
+      en: Sea level pressure
+    description:
+      ja: 月平均値（hPa）
+      en: Monthly mean (hPa)

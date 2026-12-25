@@ -3,14 +3,26 @@ description: 府県予報区ごとの短期予報の予想気温（forecast JSON
 hidden: true
 columns:
   - name: office_code
-    description: 府県予報区コード（area.jsonのoffices）
+    description:
+      ja: 府県予報区コード（area.jsonのoffices）
+      en: Prefectural forecast area code (offices in area.json)
   - name: report_datetime
-    description: 発表日時（ISO8601文字列、日本標準時）
+    description:
+      ja: 発表日時（ISO8601文字列、日本標準時）
+      en: Issue date and time (ISO8601 string, Japan Standard Time)
   - name: area_code
-    description: 地点コード（アメダスの観測所番号、5桁）
+    description:
+      ja: 地点コード（アメダスの観測所番号、5桁）
+      en: Location code (AMeDAS observation station number, 5 digits)
   - name: area_name
-    description: 地点名
+    description:
+      ja: 地点名
+      en: Location name
   - name: forecast_datetime
-    description: 予報対象日時（ISO8601文字列、日本標準時）
+    description:
+      ja: 予報対象日時（ISO8601文字列、日本標準時）
+      en: Date and time the forecast applies to (ISO8601 string, Japan Standard Time)
   - name: temp
-    description: 予想気温（℃、文字列。空文字は値なし）
+    description:
+      ja: 予想気温（℃、文字列。空文字は値なし）
+      en: Forecast temperature (℃, string. An empty string means no value)

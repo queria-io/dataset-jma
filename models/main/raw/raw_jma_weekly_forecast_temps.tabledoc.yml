@@ -3,32 +3,62 @@ description: 府県予報区ごとの週間予報の予想気温（forecast JSON
 hidden: true
 columns:
   - name: office_code
-    description: 府県予報区コード（area.jsonのoffices）
+    description:
+      ja: 府県予報区コード（area.jsonのoffices）
+      en: Prefectural forecast area code (offices in area.json)
   - name: report_datetime
-    description: 発表日時（ISO8601文字列、日本標準時）
+    description:
+      ja: 発表日時（ISO8601文字列、日本標準時）
+      en: Issue date and time (ISO8601 string, Japan Standard Time)
   - name: station_id
-    description: 観測所ID（アメダス番号、5桁）
+    description:
+      ja: 観測所ID（アメダス番号、5桁）
+      en: Observation station ID (AMeDAS number, 5 digits)
   - name: station_name
-    description: 地点名
+    description:
+      ja: 地点名
+      en: Location name
   - name: forecast_datetime
-    description: 予報対象日（ISO8601文字列、日本標準時の0時）
+    description:
+      ja: 予報対象日（ISO8601文字列、日本標準時の0時）
+      en: Forecast target date (ISO8601 string, 00:00 Japan Standard Time)
   - name: temp_min
-    description: 予想最低気温（℃、予報期間の初日は空文字）
+    description:
+      ja: 予想最低気温（℃、予報期間の初日は空文字）
+      en: Forecast minimum temperature (℃; empty string on the first day of the forecast period)
   - name: temp_min_upper
-    description: 予想最低気温の予測範囲の上端（℃）。予報期間の初日はNULL
+    description:
+      ja: 予想最低気温の予測範囲の上端（℃）。予報期間の初日はNULL
+      en: Upper bound of the prediction range of the forecast minimum temperature (℃). NULL for the first day of the forecast period
   - name: temp_min_lower
-    description: 予想最低気温の予測範囲の下端（℃）。予報期間の初日はNULL
+    description:
+      ja: 予想最低気温の予測範囲の下端（℃）。予報期間の初日はNULL
+      en: Lower bound of the prediction range of the forecast minimum temperature (℃). NULL for the first day of the forecast period
   - name: temp_max
-    description: 予想最高気温（℃、予報期間の初日は空文字）
+    description:
+      ja: 予想最高気温（℃、予報期間の初日は空文字）
+      en: Forecast maximum temperature (℃; empty string on the first day of the forecast period)
   - name: temp_max_upper
-    description: 予想最高気温の予測範囲の上端（℃）。予報期間の初日はNULL
+    description:
+      ja: 予想最高気温の予測範囲の上端（℃）。予報期間の初日はNULL
+      en: Upper bound of the prediction range of the forecast maximum temperature (℃). NULL for the first day of the forecast period
   - name: temp_max_lower
-    description: 予想最高気温の予測範囲の下端（℃）。予報期間の初日はNULL
+    description:
+      ja: 予想最高気温の予測範囲の下端（℃）。予報期間の初日はNULL
+      en: Lower bound of the prediction range of the forecast maximum temperature (℃). NULL for the first day of the forecast period
   - name: normal_temp_min
-    description: 最低気温の平年値（℃、tempAverageのmin）
+    description:
+      ja: 最低気温の平年値（℃、tempAverageのmin）
+      en: Climatological normal of minimum temperature (℃, min of tempAverage)
   - name: normal_temp_max
-    description: 最高気温の平年値（℃、tempAverageのmax）
+    description:
+      ja: 最高気温の平年値（℃、tempAverageのmax）
+      en: Climatological normal of maximum temperature (℃, max of tempAverage)
   - name: normal_precip_lower
-    description: 7日間合計降水量の平年並の範囲の下端（mm、precipAverageのmin）
+    description:
+      ja: 7日間合計降水量の平年並の範囲の下端（mm、precipAverageのmin）
+      en: Lower bound of the near-normal range of 7-day total precipitation (mm, min of precipAverage)
   - name: normal_precip_upper
-    description: 7日間合計降水量の平年並の範囲の上端（mm、precipAverageのmax）
+    description:
+      ja: 7日間合計降水量の平年並の範囲の上端（mm、precipAverageのmax）
+      en: Upper bound of the near-normal range of 7-day total precipitation (mm, max of precipAverage)

@@ -3,26 +3,50 @@ description: 気象官署の時別観測値（過去の気象データ検索の�
 hidden: true
 columns:
   - name: block_no
-    description: 観測所番号（気象官署、5桁のブロック番号）
+    description:
+      ja: 観測所番号（気象官署、5桁のブロック番号）
+      en: Observation station number (meteorological office, 5-digit block number)
   - name: observed_date
-    description: 観測日
+    description:
+      ja: 観測日
+      en: Observation date
   - name: hour
-    description: 時（毎正時、日本標準時、1〜24。24は24時＝翌日0時）
+    description:
+      ja: 時（毎正時、日本標準時、1〜24。24は24時＝翌日0時）
+      en: Hour (on the hour, Japan Standard Time, 1 to 24. 24 is 24:00 = 0:00 the next day)
   - name: pressure_local_hpa
-    description: 現地気圧（hPa）
+    description:
+      ja: 現地気圧（hPa）
+      en: Station-level atmospheric pressure (hPa)
   - name: pressure_sea_hpa
-    description: 海面気圧（hPa）
+    description:
+      ja: 海面気圧（hPa）
+      en: Sea-level pressure (hPa)
   - name: precipitation_mm
-    description: 1時間降水量（mm）
+    description:
+      ja: 1時間降水量（mm）
+      en: 1-hour precipitation (mm)
   - name: temp_c
-    description: 気温（℃）
+    description:
+      ja: 気温（℃）
+      en: Air temperature (℃)
   - name: humidity_pct
-    description: 相対湿度（％）
+    description:
+      ja: 相対湿度（％）
+      en: Relative humidity (%)
   - name: wind_speed_ms
-    description: 風速（m/s）
+    description:
+      ja: 風速（m/s）
+      en: Wind speed (m/s)
   - name: wind_direction
-    description: 風向（16方位、無風時は静穏）
+    description:
+      ja: 風向（16方位、無風時は静穏）
+      en: Wind direction (16 compass points; 静穏 (calm) when there is no wind)
   - name: sunshine_hours
-    description: 1時間あたりの日照時間（時間）
+    description:
+      ja: 1時間あたりの日照時間（時間）
+      en: Sunshine duration per hour (hours)
   - name: snow_depth_cm
-    description: 積雪の深さ（cm）
+    description:
+      ja: 積雪の深さ（cm）
+      en: Snow depth (cm)

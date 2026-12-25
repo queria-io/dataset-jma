@@ -24,19 +24,41 @@ sources:
   - forecast
 columns:
   - name: office_code
-    title: 府県予報区コード
-    description: 発表元の府県予報区のコード。mart_jma_areas の level=office と結合できる
+    title:
+      ja: 府県予報区コード
+      en: Prefectural forecast area code
+    description:
+      ja: 発表元の府県予報区のコード。mart_jma_areas の level=office と結合できる
+      en: Code of the issuing prefectural forecast area. Can be joined with level=office in mart_jma_areas
   - name: report_datetime
-    title: 発表日時
-    description: この予報の発表時刻（JST）
+    title:
+      ja: 発表日時
+      en: Announcement date and time
+    description:
+      ja: この予報の発表時刻（JST）
+      en: Issue time of this forecast (JST)
   - name: station_id
-    title: 観測所ID
-    description: アメダス番号（5桁）。mart_jma_stationsと結合できる
+    title:
+      ja: 観測所ID
+      en: Observation station ID
+    description:
+      ja: アメダス番号（5桁）。mart_jma_stationsと結合できる
+      en: AMeDAS station number (5 digits). Can be joined with mart_jma_stations
   - name: station_name
-    title: 地点名
+    title:
+      ja: 地点名
+      en: Location name
   - name: forecast_datetime
-    title: 予報対象日時
-    description: この気温が対象とする日時（JST）
+    title:
+      ja: 予報対象日時
+      en: Forecast target date and time
+    description:
+      ja: この気温が対象とする日時（JST）
+      en: Date and time (JST) that this temperature applies to
   - name: temp_c
-    title: 予想気温
-    description: 予想気温（℃）。値の無い時点はNULL
+    title:
+      ja: 予想気温
+      en: Forecast temperature
+    description:
+      ja: 予想気温（℃）。値の無い時点はNULL
+      en: Forecast temperature (℃). NULL for times without a value

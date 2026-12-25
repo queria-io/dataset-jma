@@ -27,38 +27,86 @@ sources:
   - etrn
 columns:
   - name: block_no
-    title: 観測所番号
-    description: 気象官署のブロック番号（5桁）。mart_jma_observation_stationsと結合できる
+    title:
+      ja: 観測所番号
+      en: Observation station number
+    description:
+      ja: 気象官署のブロック番号（5桁）。mart_jma_observation_stationsと結合できる
+      en: Block number of the meteorological office (5 digits). Can be joined with mart_jma_observation_stations
   - name: observed_date
-    title: 観測日
-    description: 観測日（日本標準時）
+    title:
+      ja: 観測日
+      en: Observation date
+    description:
+      ja: 観測日（日本標準時）
+      en: Observation date (Japan Standard Time)
   - name: hour
-    title: 時
-    description: 毎正時の時刻（日本標準時、1〜24）。24は24時（翌日0時）を表す
+    title:
+      ja: 時
+      en: Hour
+    description:
+      ja: 毎正時の時刻（日本標準時、1〜24）。24は24時（翌日0時）を表す
+      en: Time on the hour (Japan Standard Time, 1 to 24). 24 means 24:00 (0:00 the next day)
   - name: temp_c
-    title: 気温
-    description: 摂氏（℃）
+    title:
+      ja: 気温
+      en: Temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
   - name: precipitation_mm
-    title: 降水量
-    description: 1時間の降水量（mm）。現象のない時・欠測はNULL
+    title:
+      ja: 降水量
+      en: Precipitation
+    description:
+      ja: 1時間の降水量（mm）。現象のない時・欠測はNULL
+      en: 1-hour precipitation (mm). NULL when there is no phenomenon or the data is missing
   - name: humidity_pct
-    title: 湿度
-    description: 相対湿度（％）
+    title:
+      ja: 湿度
+      en: Humidity
+    description:
+      ja: 相対湿度（％）
+      en: Relative humidity (%)
   - name: wind_speed_ms
-    title: 風速
-    description: 毎正時の風速（m/s）
+    title:
+      ja: 風速
+      en: Wind speed
+    description:
+      ja: 毎正時の風速（m/s）
+      en: Wind speed on the hour (m/s)
   - name: wind_direction
-    title: 風向
-    description: '16方位（例: 西・北北東）。無風時は「静穏」。欠測はNULL'
+    title:
+      ja: 風向
+      en: Wind direction
+    description:
+      ja: '16方位（例: 西・北北東）。無風時は「静穏」。欠測はNULL'
+      en: 16 compass directions (e.g., 西 (west), 北北東 (north-northeast)). "静穏" (calm) when there is no wind. NULL if missing
   - name: sunshine_hours
-    title: 日照時間
-    description: 1時間あたりの日照時間（時間）
+    title:
+      ja: 日照時間
+      en: Sunshine duration
+    description:
+      ja: 1時間あたりの日照時間（時間）
+      en: Sunshine duration per hour (hours)
   - name: pressure_local_hpa
-    title: 現地気圧
-    description: ヘクトパスカル（hPa）
+    title:
+      ja: 現地気圧
+      en: Station pressure
+    description:
+      ja: ヘクトパスカル（hPa）
+      en: Hectopascals (hPa)
   - name: pressure_sea_hpa
-    title: 海面気圧
-    description: ヘクトパスカル（hPa）
+    title:
+      ja: 海面気圧
+      en: Sea level pressure
+    description:
+      ja: ヘクトパスカル（hPa）
+      en: Hectopascals (hPa)
   - name: snow_depth_cm
-    title: 積雪の深さ
-    description: センチメートル（cm）。現象のない時・観測なしはNULL
+    title:
+      ja: 積雪の深さ
+      en: Snow depth
+    description:
+      ja: センチメートル（cm）。現象のない時・観測なしはNULL
+      en: Centimeters (cm). NULL when there is no phenomenon or no observation

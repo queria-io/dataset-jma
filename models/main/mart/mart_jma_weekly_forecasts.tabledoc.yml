@@ -24,25 +24,55 @@ sources:
   - forecast
 columns:
   - name: office_code
-    title: 府県予報区コード
-    description: 発表元の府県予報区のコード。mart_jma_areas の level=office と結合できる
+    title:
+      ja: 府県予報区コード
+      en: Prefectural forecast area code
+    description:
+      ja: 発表元の府県予報区のコード。mart_jma_areas の level=office と結合できる
+      en: Code of the issuing prefectural forecast area. Can be joined with level=office in mart_jma_areas
   - name: report_datetime
-    title: 発表日時
-    description: この予報の発表時刻（JST）
+    title:
+      ja: 発表日時
+      en: Announcement date and time
+    description:
+      ja: この予報の発表時刻（JST）
+      en: Issue time of this forecast (JST)
   - name: area_code
-    title: 区域コード
-    description: 週間予報の区域。多くは府県予報区（level=office）か一次細分区域（level=class10）のコードと一致し、mart_jma_areasと結合できる。一部は週間予報だけの区域コード（例 020200 下北・三八上北）で、mart_jma_areasに無い
+    title:
+      ja: 区域コード
+      en: Area code
+    description:
+      ja: 週間予報の区域。多くは府県予報区（level=office）か一次細分区域（level=class10）のコードと一致し、mart_jma_areasと結合できる。一部は週間予報だけの区域コード（例 020200 下北・三八上北）で、mart_jma_areasに無い
+      en: Area of the weekly forecast. Most match the code of a prefectural forecast area (level=office) or a primary subdivision area (level=class10) and can be joined with mart_jma_areas. Some are area codes used only by the weekly forecast (e.g., 020200 下北・三八上北) and are not in mart_jma_areas
   - name: area_name
-    title: 区域名
+    title:
+      ja: 区域名
+      en: Area name
   - name: forecast_date
-    title: 予報対象日
-    description: この予報が対象とする日（JST）
+    title:
+      ja: 予報対象日
+      en: Forecast target date
+    description:
+      ja: この予報が対象とする日（JST）
+      en: Date (JST) that this forecast applies to
   - name: weather_code
-    title: 天気コード
-    description: 気象庁の天気予報コード（例 100=晴れ、200=くもり）
+    title:
+      ja: 天気コード
+      en: Weather code
+    description:
+      ja: 気象庁の天気予報コード（例 100=晴れ、200=くもり）
+      en: Japan Meteorological Agency weather forecast code (e.g., 100=sunny, 200=cloudy)
   - name: pop_pct
-    title: 降水確率
-    description: その日の降水確率（%）。予報期間の初日はNULL
+    title:
+      ja: 降水確率
+      en: Probability of precipitation
+    description:
+      ja: その日の降水確率（%）。予報期間の初日はNULL
+      en: Probability of precipitation (%) for the day. NULL for the first day of the forecast period
   - name: reliability
-    title: 信頼度
-    description: 降水の有無の予報の信頼度。A（確度が高い）・B（確度がやや高い）・C（確度がやや低い）の3段階。予報期間の初日と2日目はNULL
+    title:
+      ja: 信頼度
+      en: Reliability
+    description:
+      ja: 降水の有無の予報の信頼度。A（確度が高い）・B（確度がやや高い）・C（確度がやや低い）の3段階。予報期間の初日と2日目はNULL
+      en: 'Reliability of the forecast of whether there will be precipitation. Three levels: A (high confidence), B (somewhat high confidence), and C (somewhat low confidence). NULL for the first and second days of the forecast period'

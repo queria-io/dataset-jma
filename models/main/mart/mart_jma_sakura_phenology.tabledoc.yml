@@ -25,35 +25,79 @@ sources:
   - data
 columns:
   - name: station_name
-    title: 地点名
-    description: 観測した気象官署の地点名
+    title:
+      ja: 地点名
+      en: Location name
+    description:
+      ja: 観測した気象官署の地点名
+      en: Station name of the meteorological office that made the observation
   - name: block_no
-    title: 観測所番号
-    description: 気象官署のブロック番号。地点名で mart_jma_observation_stations と対応づけたもので、対応する観測所が無い地点はNULL
+    title:
+      ja: 観測所番号
+      en: Observation station number
+    description:
+      ja: 気象官署のブロック番号。地点名で mart_jma_observation_stations と対応づけたもので、対応する観測所が無い地点はNULL
+      en: Block number of the meteorological office. Matched with mart_jma_observation_stations by station name; NULL for locations with no corresponding observation station
   - name: species
-    title: 種目
-    description: 観測した標本木の種類。多くの地点はそめいよしので、北海道の一部はえぞやまざくら・ちしまざくら、奄美・沖縄はひかんざくら。倶知安は1994年までえぞやまざくら、1995〜2006年はそめいよしの
+    title:
+      ja: 種目
+      en: Species
+    description:
+      ja: 観測した標本木の種類。多くの地点はそめいよしので、北海道の一部はえぞやまざくら・ちしまざくら、奄美・沖縄はひかんざくら。倶知安は1994年までえぞやまざくら、1995〜2006年はそめいよしの
+      en: Type of the specimen tree observed. "そめいよしの" (Somei-yoshino) at most locations, "えぞやまざくら" (Sargent's cherry) and "ちしまざくら" (Kurile cherry) in parts of 北海道, and "ひかんざくら" (Taiwan cherry) in 奄美 and 沖縄. 倶知安 used "えぞやまざくら" until 1994 and "そめいよしの" from 1995 to 2006
   - name: phenomenon
-    title: 現象
-    description: 開花 または 満開
+    title:
+      ja: 現象
+      en: Phenomenon
+    description:
+      ja: 開花 または 満開
+      en: '"開花" (first bloom) or "満開" (full bloom)'
   - name: year
-    title: 観測年
-    description: 累年表上の年。ひかんざくらは前年12月に開花することがあり、その場合も翌年の値として扱われる
+    title:
+      ja: 観測年
+      en: Observation year
+    description:
+      ja: 累年表上の年。ひかんざくらは前年12月に開花することがあり、その場合も翌年の値として扱われる
+      en: Year in the multi-year table. "ひかんざくら" (Taiwan cherry) may bloom in December of the previous year, and in that case it is still treated as a value for the following year
   - name: observed_date
-    title: 観測日
-    description: 開花または満開を観測した日。観測年の前年12月の日付になることがある
+    title:
+      ja: 観測日
+      en: Observation date
+    description:
+      ja: 開花または満開を観測した日。観測年の前年12月の日付になることがある
+      en: Date on which first bloom or full bloom was observed. May be a date in December of the year before the observation year
   - name: day_of_year
-    title: 年初からの日数
-    description: 観測年の1月1日を1とした通日。前年12月の観測は0以下になる。年ごとの早まり・遅れの比較に使う
+    title:
+      ja: 年初からの日数
+      en: Days from start of year
+    description:
+      ja: 観測年の1月1日を1とした通日。前年12月の観測は0以下になる。年ごとの早まり・遅れの比較に使う
+      en: Day number counting January 1 of the observation year as 1. Observations in December of the previous year are 0 or less. Used to compare how early or late each year is
   - name: normal_month
-    title: 平年値の月
-    description: 平年値（1991〜2020年の平均）の月。現在観測していない地点など、平年値の無い地点はNULL
+    title:
+      ja: 平年値の月
+      en: Month of normal value
+    description:
+      ja: 平年値（1991〜2020年の平均）の月。現在観測していない地点など、平年値の無い地点はNULL
+      en: Month of the normal value (1991 to 2020 average). NULL for locations without a normal value, such as those no longer observed
   - name: normal_day
-    title: 平年値の日
-    description: 平年値（1991〜2020年の平均）の日
+    title:
+      ja: 平年値の日
+      en: Day of the climatological normal
+    description:
+      ja: 平年値（1991〜2020年の平均）の日
+      en: Day of the normal value (1991 to 2020 average)
   - name: days_from_normal
-    title: 平年差
-    description: 観測日から、その年の平年値の日付を引いた日数。負なら平年より早い。平年値の無い地点はNULL
+    title:
+      ja: 平年差
+      en: Departure from normal
+    description:
+      ja: 観測日から、その年の平年値の日付を引いた日数。負なら平年より早い。平年値の無い地点はNULL
+      en: Number of days obtained by subtracting that year's normal date from the observed date. Negative means earlier than normal. NULL for locations without a normal value
   - name: is_current_station
-    title: 現在の観測地点
-    description: 現在も観測を続けている地点か。false の地点はどこかの年で観測を終えている
+    title:
+      ja: 現在の観測地点
+      en: Current observation point
+    description:
+      ja: 現在も観測を続けている地点か。false の地点はどこかの年で観測を終えている
+      en: Whether the location is still being observed. Locations with false ended observation in some year

@@ -3,20 +3,38 @@ description: 府県予報区ごとの短期天気予報（forecast JSONをclass1
 hidden: true
 columns:
   - name: office_code
-    description: 府県予報区コード（area.jsonのoffices）
+    description:
+      ja: 府県予報区コード（area.jsonのoffices）
+      en: Prefectural forecast area code (offices in area.json)
   - name: report_datetime
-    description: 発表日時（ISO8601文字列、日本標準時）
+    description:
+      ja: 発表日時（ISO8601文字列、日本標準時）
+      en: Issue date and time (ISO8601 string, Japan Standard Time)
   - name: area_code
-    description: 一次細分区域コード（class10）
+    description:
+      ja: 一次細分区域コード（class10）
+      en: Primary subdivision area code (class10)
   - name: area_name
-    description: 一次細分区域名
+    description:
+      ja: 一次細分区域名
+      en: Primary subdivision area name
   - name: forecast_datetime
-    description: 予報対象日時（ISO8601文字列、日本標準時）
+    description:
+      ja: 予報対象日時（ISO8601文字列、日本標準時）
+      en: Date and time the forecast applies to (ISO8601 string, Japan Standard Time)
   - name: weather_code
-    description: 天気予報コード
+    description:
+      ja: 天気予報コード
+      en: Weather forecast code
   - name: weather
-    description: 天気の予報文
+    description:
+      ja: 天気の予報文
+      en: Weather forecast text
   - name: wind
-    description: 風の予報文
+    description:
+      ja: 風の予報文
+      en: Wind forecast text
   - name: wave
-    description: 波の予報文（内陸はNULL）
+    description:
+      ja: 波の予報文（内陸はNULL）
+      en: Wave forecast text (NULL for inland areas)

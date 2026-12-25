@@ -3,30 +3,58 @@ description: 気象庁 地震月報（カタログ編）の震源データの生
 hidden: true
 columns:
   - name: record_type
-    description: レコード種別（J:気象庁 / U:USGS / I:その他国際機関）
+    description:
+      ja: レコード種別（J:気象庁 / U:USGS / I:その他国際機関）
+      en: 'Record type (J: Japan Meteorological Agency / U: USGS / I: other international agencies)'
   - name: origin_time
-    description: 震源時（オリジンタイム、日本標準時）
+    description:
+      ja: 震源時（オリジンタイム、日本標準時）
+      en: Origin time of the earthquake (Japan Standard Time)
   - name: latitude
-    description: 震央の緯度（十進度）
+    description:
+      ja: 震央の緯度（十進度）
+      en: Latitude of the epicenter (decimal degrees)
   - name: longitude
-    description: 震央の経度（十進度）
+    description:
+      ja: 震央の経度（十進度）
+      en: Longitude of the epicenter (decimal degrees)
   - name: depth_km
-    description: 震源の深さ（km）
+    description:
+      ja: 震源の深さ（km）
+      en: Depth of the hypocenter (km)
   - name: magnitude
-    description: マグニチュード1（気象庁マグニチュード等）
+    description:
+      ja: マグニチュード1（気象庁マグニチュード等）
+      en: Magnitude 1 (such as JMA magnitude)
   - name: magnitude_type
-    description: マグニチュード1の種別（J/D/d/V/v/W/B/S）
+    description:
+      ja: マグニチュード1の種別（J/D/d/V/v/W/B/S）
+      en: Type of magnitude 1 (J/D/d/V/v/W/B/S)
   - name: magnitude2
-    description: マグニチュード2
+    description:
+      ja: マグニチュード2
+      en: Magnitude 2
   - name: magnitude2_type
-    description: マグニチュード2の種別
+    description:
+      ja: マグニチュード2の種別
+      en: Type of magnitude 2
   - name: subtype_code
-    description: 震源補助情報（1:通常地震 2:他機関依存 3:人工地震 4:噴火に伴う地震動等 5:低周波イベント）
+    description:
+      ja: 震源補助情報（1:通常地震 2:他機関依存 3:人工地震 4:噴火に伴う地震動等 5:低周波イベント）
+      en: 'Supplementary hypocenter information (1: ordinary earthquake, 2: dependent on other agencies, 3: artificial earthquake, 4: seismic motion or similar associated with an eruption, 5: low-frequency event)'
   - name: max_intensity_code
-    description: 最大震度コード（1〜7、A:5弱、B:5強、C:6弱、D:6強 ほか）
+    description:
+      ja: 最大震度コード（1〜7、A:5弱、B:5強、C:6弱、D:6強 ほか）
+      en: 'Maximum seismic intensity code (1〜7, A: 5 Lower, B: 5 Upper, C: 6 Lower, D: 6 Upper, and others)'
   - name: region
-    description: 震央地名（英字）
+    description:
+      ja: 震央地名（英字）
+      en: Epicenter region name (in Latin letters)
   - name: station_count
-    description: 震源決定に使用した観測点数
+    description:
+      ja: 震源決定に使用した観測点数
+      en: Number of observation stations used to determine the hypocenter
   - name: hypocenter_flag
-    description: 震源決定フラグ（K/S/k/s/A/a/N/F）
+    description:
+      ja: 震源決定フラグ（K/S/k/s/A/a/N/F）
+      en: Hypocenter determination flag (K/S/k/s/A/a/N/F)

@@ -3,18 +3,34 @@ description: 気象庁 生物季節観測のさくらの開花日・満開日（
 hidden: true
 columns:
   - name: phenomenon
-    description: 現象（開花 / 満開）
+    description:
+      ja: 現象（開花 / 満開）
+      en: Phenomenon (開花 (first bloom) / 満開 (full bloom))
   - name: station_name
-    description: 観測地点名（気象官署名）
+    description:
+      ja: 観測地点名（気象官署名）
+      en: Observation point name (name of the meteorological office)
   - name: is_current_station
-    description: 現在も観測している地点か（累年表の「*」）
+    description:
+      ja: 現在も観測している地点か（累年表の「*」）
+      en: Whether the point is still being observed (the "*" in the multi-year table)
   - name: species
-    description: 観測した種目（そめいよしの / えぞやまざくら / ひかんざくら / ちしまざくら）
+    description:
+      ja: 観測した種目（そめいよしの / えぞやまざくら / ひかんざくら / ちしまざくら）
+      en: Observed species (そめいよしの (Somei-yoshino) / えぞやまざくら (Ezo mountain cherry) / ひかんざくら (Taiwan cherry) / ちしまざくら (Kurile cherry))
   - name: year
-    description: 観測年（累年表の年の列）
+    description:
+      ja: 観測年（累年表の年の列）
+      en: Observation year (year column of the multi-year table)
   - name: observed_date
-    description: 観測日。累年表で「#」が付いた値は前年12月の日付になる
+    description:
+      ja: 観測日。累年表で「#」が付いた値は前年12月の日付になる
+      en: Observation date. Values marked with "#" in the multi-year table are dated in December of the previous year
   - name: normal_month
-    description: 平年値（1991〜2020年の平均）の月。平年値の無い地点はNULL
+    description:
+      ja: 平年値（1991〜2020年の平均）の月。平年値の無い地点はNULL
+      en: Month of the climatological normal (1991〜2020 average). NULL for points without a normal
   - name: normal_day
-    description: 平年値の日
+    description:
+      ja: 平年値の日
+      en: Day of the climatological normal

@@ -3,20 +3,38 @@ description: アメダス日別平年値（1991〜2020年）の生データ。�
 hidden: true
 columns:
   - name: station_id
-    description: 観測所番号（アメダス番号、5桁）
+    description:
+      ja: 観測所番号（アメダス番号、5桁）
+      en: Observation station number (AMeDAS number, 5 digits)
   - name: month
-    description: 月（1〜12）
+    description:
+      ja: 月（1〜12）
+      en: Month (1 to 12)
   - name: day
-    description: 日（1〜31、2月は閏日29日まで）
+    description:
+      ja: 日（1〜31、2月は閏日29日まで）
+      en: Day of month (1〜31; February goes up to the leap day, 29)
   - name: temp_avg_c
-    description: 日平均気温の平年値（℃）
+    description:
+      ja: 日平均気温の平年値（℃）
+      en: Climatological normal of daily mean temperature (℃)
   - name: temp_max_c
-    description: 日最高気温の平年値（℃）
+    description:
+      ja: 日最高気温の平年値（℃）
+      en: Climatological normal of daily maximum temperature (℃)
   - name: temp_min_c
-    description: 日最低気温の平年値（℃）
+    description:
+      ja: 日最低気温の平年値（℃）
+      en: Climatological normal of daily minimum temperature (℃)
   - name: sunshine_hours
-    description: 日照時間の平年値（時間）
+    description:
+      ja: 日照時間の平年値（時間）
+      en: Climatological normal of sunshine duration (hours)
   - name: precipitation_mm
-    description: 降水量の平年値（mm）
+    description:
+      ja: 降水量の平年値（mm）
+      en: Climatological normal of precipitation (mm)
   - name: snow_depth_cm
-    description: 積雪の深さの日最大の平年値（cm）
+    description:
+      ja: 積雪の深さの日最大の平年値（cm）
+      en: Climatological normal of daily maximum snow depth (cm)

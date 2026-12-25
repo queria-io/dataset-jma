@@ -31,38 +31,86 @@ sources:
   - obsdl
 columns:
   - name: block_no
-    title: 観測所番号
-    description: 気象官署のブロック番号（5桁）。mart_jma_observation_stationsと結合できる
+    title:
+      ja: 観測所番号
+      en: Observation station number
+    description:
+      ja: 気象官署のブロック番号（5桁）。mart_jma_observation_stationsと結合できる
+      en: Block number of the meteorological office (5 digits). Can be joined with mart_jma_observation_stations
   - name: observed_date
-    title: 観測日
-    description: 観測日（日本標準時）
+    title:
+      ja: 観測日
+      en: Observation date
+    description:
+      ja: 観測日（日本標準時）
+      en: Observation date (Japan Standard Time)
   - name: weather_day
-    title: 昼の天気
-    description: 6〜18 時の天気概況（例 晴後一時曇）。1967 年から
+    title:
+      ja: 昼の天気
+      en: Daytime weather
+    description:
+      ja: 6〜18 時の天気概況（例 晴後一時曇）。1967 年から
+      en: Weather summary from 6:00 to 18:00 (e.g., 晴後一時曇 (sunny, later temporarily cloudy)). From 1967
   - name: weather_night
-    title: 夜の天気
-    description: 18 時〜翌日 6 時の天気概況。1967 年から
+    title:
+      ja: 夜の天気
+      en: Nighttime weather
+    description:
+      ja: 18 時〜翌日 6 時の天気概況。1967 年から
+      en: Weather summary from 18:00 to 6:00 the next day. From 1967
   - name: temp_avg_c
-    title: 日平均気温
-    description: 摂氏（℃）
+    title:
+      ja: 日平均気温
+      en: Daily mean temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
   - name: temp_max_c
-    title: 日最高気温
-    description: 摂氏（℃）
+    title:
+      ja: 日最高気温
+      en: Daily maximum temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
   - name: temp_min_c
-    title: 日最低気温
-    description: 摂氏（℃）
+    title:
+      ja: 日最低気温
+      en: Daily minimum temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
   - name: precipitation_mm
-    title: 日降水量
-    description: 合計（mm）。降水の無い日と、わずかで測れない降水だけの日は 0
+    title:
+      ja: 日降水量
+      en: Daily precipitation
+    description:
+      ja: 合計（mm）。降水の無い日と、わずかで測れない降水だけの日は 0
+      en: Total (mm). 0 for days without precipitation and days with only precipitation too slight to measure
   - name: has_precipitation
-    title: 降水の有無
-    description: 雨や雪が降ったか。降水量が 0 でも、わずかに降った日は true
+    title:
+      ja: 降水の有無
+      en: Presence of precipitation
+    description:
+      ja: 雨や雪が降ったか。降水量が 0 でも、わずかに降った日は true
+      en: Whether it rained or snowed. true for days with slight precipitation even if the amount is 0
   - name: sunshine_hours
-    title: 日照時間
-    description: 時間。1961 年から
+    title:
+      ja: 日照時間
+      en: Sunshine duration
+    description:
+      ja: 時間。1961 年から
+      en: Hours. From 1961
   - name: snowfall_cm
-    title: 降雪の合計
-    description: センチメートル（cm）。現象の無い日は 0
+    title:
+      ja: 降雪の合計
+      en: Total snowfall
+    description:
+      ja: センチメートル（cm）。現象の無い日は 0
+      en: Centimeters (cm). 0 for days without the phenomenon
   - name: snow_depth_cm
-    title: 最深積雪
-    description: センチメートル（cm）。現象の無い日は 0
+    title:
+      ja: 最深積雪
+      en: Maximum snow depth
+    description:
+      ja: センチメートル（cm）。現象の無い日は 0
+      en: Centimeters (cm). 0 for days without the phenomenon

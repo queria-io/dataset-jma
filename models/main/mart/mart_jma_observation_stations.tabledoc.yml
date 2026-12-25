@@ -21,20 +21,44 @@ sources:
   - etrn
 columns:
   - name: block_no
-    title: 観測所番号
-    description: 気象官署のブロック番号（5桁）。mart_jma_daily_observationsと結合できる
+    title:
+      ja: 観測所番号
+      en: Observation station number
+    description:
+      ja: 気象官署のブロック番号（5桁）。mart_jma_daily_observationsと結合できる
+      en: Block number of the meteorological office (5 digits). Can be joined with mart_jma_daily_observations
   - name: prec_no
-    title: 地方区分コード
-    description: 都府県・地方の区分コード（北海道などは複数に分かれる）
+    title:
+      ja: 地方区分コード
+      en: Regional division code
+    description:
+      ja: 都府県・地方の区分コード（北海道などは複数に分かれる）
+      en: Classification code of the prefecture or region (some, such as 北海道, are split into several)
   - name: station_name
-    title: 観測所名
-    description: 漢字表記
+    title:
+      ja: 観測所名
+      en: Observation station name
+    description:
+      ja: 漢字表記
+      en: Kanji notation
   - name: station_kana
-    title: 観測所名（カナ）
-    description: カナ表記
+    title:
+      ja: 観測所名（カナ）
+      en: Observation station name (kana)
+    description:
+      ja: カナ表記
+      en: Kana notation
   - name: lat
-    title: 緯度
-    description: 十進度（世界測地系）
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度（世界測地系）
+      en: Decimal degrees (World Geodetic System)
   - name: lon
-    title: 経度
-    description: 十進度（世界測地系）
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度（世界測地系）
+      en: Decimal degrees (World Geodetic System)
