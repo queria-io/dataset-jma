@@ -16,13 +16,13 @@ import re
 import time
 from datetime import date, datetime, timedelta
 import urllib.error
-import urllib.request
 import zipfile
 from pathlib import Path
 
 from dbt.cli.main import dbtRunner
 
 from daily_observations import ingest_daily_observations
+from shared.fetch import fetch
 from weather_warnings import ingest_weather_warnings
 
 AMEDAS_TABLE_URL = "https://www.jma.go.jp/bosai/amedas/const/amedastable.json"
@@ -266,28 +266,20 @@ def _throttle(interval: float = REQUEST_INTERVAL_SEC) -> None:
     _last_request_at = time.monotonic()
 
 
+def _fetch_bytes(url: str, interval: float = REQUEST_INTERVAL_SEC) -> bytes:
+    """間隔を空けてバイト列を取得する（気象庁サーバーへの配慮）。一時的な失敗は shared.fetch が再試行する。"""
+    _throttle(interval)
+    return fetch(url, user_agent=USER_AGENT)
+
+
 def _fetch_json(url: str):
-    """間隔を空けて JSON を取得する（気象庁サーバーへの配慮）。"""
-    _throttle()
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read())
-
-
-def _fetch_bytes(url: str) -> bytes:
-    """間隔を空けてバイト列を取得する（気象庁サーバーへの配慮）。"""
-    _throttle()
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req) as resp:
-        return resp.read()
+    """間隔を空けて JSON を取得する。"""
+    return json.loads(_fetch_bytes(url))
 
 
 def _fetch_text(url: str, interval: float = ETRN_INTERVAL_SEC) -> str:
     """間隔を空けて UTF-8 の HTML/テキストを取得する（etrn の静的ページ用）。"""
-    _throttle(interval)
-    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-    with urllib.request.urlopen(req) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+    return _fetch_bytes(url, interval).decode("utf-8", errors="replace")
 
 
 def _dms_to_deg(dms: list[float]) -> float:
