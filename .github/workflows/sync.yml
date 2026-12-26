@@ -5,7 +5,7 @@ on:
     branches: [main]
   schedule:
     - cron: "0 19 1 * *" # 毎月1日 04:00 JST
-    - cron: "30 15 * * *" # 毎日 00:30 JST。気象警報だけを取得する
+    - cron: "30 16 * * *" # 毎日 01:30 JST。気象警報だけを取得する。配布元のフィードは毎時更新なので、前日の最後の電文が載ってから取得する
   workflow_dispatch:
 
 concurrency:
@@ -21,7 +21,7 @@ jobs:
     uses: queria-io/dataset-shared/.github/workflows/sync.yml@main
     with:
       dataset_name: jma
-      mode: ${{ github.event.schedule == '30 15 * * *' && 'warnings' || '' }}
+      mode: ${{ github.event.schedule == '30 16 * * *' && 'warnings' || '' }}
       # 日別観測値を観測開始から取る初回は、ほかの取得と合わせて約 3 時間かかる。2 回目からは 1 時間ほど
       timeout_minutes: 300
     secrets:
