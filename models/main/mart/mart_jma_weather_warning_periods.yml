@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: mart_jma_weather_warning_periods
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: area_code
+        data_type: VARCHAR
+      - name: area_name
+        data_type: VARCHAR
+      - name: warning_code
+        data_type: VARCHAR
+      - name: warning_name
+        data_type: VARCHAR
+      - name: started_at
+        data_type: TIMESTAMPTZ
+      - name: ended_at
+        data_type: TIMESTAMPTZ
+      - name: duration_minutes
+        data_type: BIGINT

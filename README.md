@@ -34,6 +34,7 @@
 | `main.mart_jma_typhoon_tracks` | 台風の経路（1951 年〜） |
 | `main.mart_jma_sakura_phenology` | さくらの開花日・満開日（1953 年〜） |
 | `main.mart_jma_weather_warnings` | 市町村等ごとの気象警報・注意報の履歴（2026 年 12 月に取得を開始） |
+| `main.mart_jma_weather_warning_periods` | 市町村等ごとの気象警報・注意報の発表期間（始まり・終わり・続いた時間） |
 | `main.mart_jma_forecast_weather` | 短期天気予報 |
 | `main.mart_jma_forecast_pops` | 短期予報の降水確率 |
 | `main.mart_jma_forecast_temps` | 短期予報の予想気温 |
