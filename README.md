@@ -15,6 +15,7 @@
 - 気象官署の日別観測値: https://www.data.jma.go.jp/risk/obsdl/ （過去の気象データ・ダウンロード）
 - 台風の経路（ベストトラック）: https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/Besttracks/index.html
 - さくらの開花日・満開日（生物季節観測）: https://www.data.jma.go.jp/sakura/data/index.html
+- 気象警報・注意報: https://xml.kishou.go.jp/ （気象庁防災情報XML）
 
 - [気象庁ホームページ利用規約](https://www.jma.go.jp/jma/kishou/info/coment.html)（政府標準利用規約 第2.0版に準拠）に従います。出典は気象庁です
 
@@ -32,6 +33,7 @@
 | `main.mart_jma_hypocenters` | 地震の震源 |
 | `main.mart_jma_typhoon_tracks` | 台風の経路（1951 年〜） |
 | `main.mart_jma_sakura_phenology` | さくらの開花日・満開日（1953 年〜） |
+| `main.mart_jma_weather_warnings` | 市町村等ごとの気象警報・注意報の履歴（2026 年 12 月の下旬から） |
 | `main.mart_jma_forecast_weather` | 短期天気予報 |
 | `main.mart_jma_forecast_pops` | 短期予報の降水確率 |
 | `main.mart_jma_forecast_temps` | 短期予報の予想気温 |

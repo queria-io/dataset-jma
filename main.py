@@ -11,6 +11,7 @@ import calendar
 import html as html_module
 import io
 import json
+import os
 import re
 import time
 from datetime import date, datetime, timedelta
@@ -22,6 +23,7 @@ from pathlib import Path
 from dbt.cli.main import dbtRunner
 
 from daily_observations import ingest_daily_observations
+from weather_warnings import ingest_weather_warnings
 
 AMEDAS_TABLE_URL = "https://www.jma.go.jp/bosai/amedas/const/amedastable.json"
 AREA_URL = "https://www.jma.go.jp/bosai/common/const/area.json"
@@ -219,6 +221,13 @@ MAG_NEGATIVE_PREFIX = {"A": -1, "B": -2, "C": -3}
 
 
 def main() -> None:
+    ingest_weather_warnings(USER_AGENT)
+    # 毎日の実行は警報の表だけを作り直す。ほかの表は前のバージョンのまま残る
+    if os.environ.get("SYNC_MODE") == "warnings":
+        if not dbtRunner().invoke(["run", "--select", "+mart_jma_weather_warnings"]).success:
+            raise SystemExit("dbt run failed")
+        return
+
     WORK_DIR.mkdir(exist_ok=True)
     _build_stations()
     _build_areas()

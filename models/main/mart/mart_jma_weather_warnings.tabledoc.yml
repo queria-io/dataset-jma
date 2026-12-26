@@ -1,0 +1,68 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 気象庁 気象警報・注意報の履歴
+  en: JMA weather warnings and advisories history
+description:
+  ja: |-
+    市町村等ごとの気象警報・注意報の電文の履歴です。1 行が 1 つの電文の市町村等 × 警報・注意報です。
+
+    - 2026年12月の下旬から毎日蓄積しています。それより前の発表はありません。当日分は翌日に入ります
+    - 発表のときだけでなく、後の電文の「継続」や「解除」も 1 行になります。発表の回数を数えるときは status で絞り込んでください
+    - 訓練と試験の電文は除いています
+  en: |-
+    History of weather warning and advisory telegrams by municipality. Each row is one area and one warning in one telegram.
+
+    - Collected daily since late December 2026. Earlier reports are not included, and the current day arrives the next day
+    - Later telegrams that continue or lift a warning are also rows. Filter by status when counting issuances
+    - Training and test telegrams are excluded
+topics:
+  - 気象警報
+  - 注意報
+  - 大雨
+  - 防災
+columns:
+  - name: reported_at
+    title:
+      ja: 発表日時
+      en: Report time
+  - name: area_code
+    title:
+      ja: 市町村等のコード
+      en: Area code
+    description: 'mart_jma_areas の area_code（level が class20）と結合できる7桁のコード'
+  - name: area_name
+    title:
+      ja: 市町村等の名前
+      en: Area name
+  - name: warning_code
+    title:
+      ja: 警報・注意報のコード
+      en: Warning code
+    dimension: categorical
+  - name: warning_name
+    title:
+      ja: 警報・注意報の名前
+      en: Warning name
+    dimension: categorical
+  - name: status
+    title:
+      ja: 状況
+      en: Status
+    description: '発表・継続・解除など、電文の表記のまま'
+    dimension: categorical
+  - name: info_type
+    title:
+      ja: 電文の種類
+      en: Information type
+    description: '発表・訂正・取消'
+    dimension: categorical
+  - name: publishing_office
+    title:
+      ja: 発表した気象台
+      en: Publishing office
+    dimension: categorical
+  - name: source_url
+    title:
+      ja: 電文のURL
+      en: Telegram URL
+    description: '配布元に置かれる期間は短く、古いURLは開けません'

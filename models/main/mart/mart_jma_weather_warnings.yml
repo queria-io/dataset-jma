@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: mart_jma_weather_warnings
+    access: public
+    config:
+      contract:
+        enforced: true
+    columns:
+      - name: reported_at
+        data_type: TIMESTAMPTZ
+      - name: area_code
+        data_type: VARCHAR
+      - name: area_name
+        data_type: VARCHAR
+      - name: warning_code
+        data_type: VARCHAR
+      - name: warning_name
+        data_type: VARCHAR
+      - name: status
+        data_type: VARCHAR
+      - name: info_type
+        data_type: VARCHAR
+      - name: publishing_office
+        data_type: VARCHAR
+      - name: source_url
+        data_type: VARCHAR

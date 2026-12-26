@@ -6,3 +6,4 @@ sources:
     schema: _source
     tables:
       - name: daily_observations
+      - name: weather_warning_telegrams
