@@ -8,12 +8,14 @@ description:
 
     - 2026年12月に取得を始め、毎日蓄積しています。取得を始める約1週間前より古い発表はありません。当日分は翌日に入ります
     - 発表のときだけでなく、後の電文の「継続」や「解除」も 1 行になります。発表の回数を数えるときは status で絞り込んでください
+    - 警報から注意報への切り替えは、注意報の「警報から注意報」の行だけで、警報の「解除」の行はありません。注意報から警報や危険警報へ上がったときも、元の「解除」の行はありません。続いた時間を求めるときは、切り替え後の行の発表日時を終わりにしてください
     - 訓練と試験の電文は除いています
   en: |-
     History of weather warning and advisory telegrams by municipality. Each row is one area and one warning in one telegram.
 
     - Collected daily since December 2026. Reports older than about a week before collection began are not included, and the current day arrives the next day
     - Later telegrams that continue or lift a warning are also rows. Filter by status when counting issuances
+    - When a warning is downgraded to an advisory, only the advisory has a row (status 警報から注意報); the warning has no 解除 (lifted) row. The same applies when an advisory is raised to a warning. To measure how long one lasted, use the report time of the row it changed to as the end
     - Training and test telegrams are excluded
 topics:
   - 気象警報

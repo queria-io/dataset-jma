@@ -17,7 +17,7 @@
 - さくらの開花日・満開日（生物季節観測）: https://www.data.jma.go.jp/sakura/data/index.html
 - 気象警報・注意報: https://xml.kishou.go.jp/ （気象庁防災情報XML）
 
-- [気象庁ホームページ利用規約](https://www.jma.go.jp/jma/kishou/info/coment.html)（政府標準利用規約 第2.0版に準拠）に従います。出典は気象庁です
+- [気象庁ホームページ利用規約](https://www.jma.go.jp/jma/kishou/info/coment.html)（公共データ利用規約 第1.0版に準拠）に従います。出典は気象庁です
 
 ## テーブル
 
