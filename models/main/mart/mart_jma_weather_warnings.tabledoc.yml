@@ -6,13 +6,13 @@ description:
   ja: |-
     市町村等ごとの気象警報・注意報の電文の履歴です。1 行が 1 つの電文の市町村等 × 警報・注意報です。
 
-    - 2026年12月の下旬から毎日蓄積しています。それより前の発表はありません。当日分は翌日に入ります
+    - 2026年12月に取得を始め、毎日蓄積しています。取得を始める約1週間前より古い発表はありません。当日分は翌日に入ります
     - 発表のときだけでなく、後の電文の「継続」や「解除」も 1 行になります。発表の回数を数えるときは status で絞り込んでください
     - 訓練と試験の電文は除いています
   en: |-
     History of weather warning and advisory telegrams by municipality. Each row is one area and one warning in one telegram.
 
-    - Collected daily since late December 2026. Earlier reports are not included, and the current day arrives the next day
+    - Collected daily since December 2026. Reports older than about a week before collection began are not included, and the current day arrives the next day
     - Later telegrams that continue or lift a warning are also rows. Filter by status when counting issuances
     - Training and test telegrams are excluded
 topics:
