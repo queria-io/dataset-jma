@@ -302,3 +302,7 @@ area_code の多くは府県予報区（level=office）か一次細分区域（l
 - temp_max_lower_c / temp_max_upper_c: 予想最高気温の予測範囲の下端 / 上端（INTEGER、℃。予報期間の初日は NULL）
 - normal_temp_min_c / normal_temp_max_c: 最低気温 / 最高気温の平年値（DOUBLE、℃。地点ごとに 1 つ）
 - normal_precip_lower_mm / normal_precip_upper_mm: 7 日間合計降水量の平年並の範囲の下端 / 上端（DOUBLE、mm。地点ごとに 1 つ）
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
