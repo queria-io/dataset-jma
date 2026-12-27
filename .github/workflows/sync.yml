@@ -22,6 +22,10 @@ jobs:
     with:
       dataset_name: jma
       mode: ${{ github.event.schedule == '30 16 * * *' && 'warnings' || '' }}
+      # 短期予報の対象日時の数は発表の時刻（5・11・17 時）で変わるので、行が減ってよい
+      allow_shrink: >-
+        main.raw_jma_forecasts main.raw_jma_forecast_pops main.raw_jma_forecast_temps
+        main.mart_jma_forecast_weather main.mart_jma_forecast_pops main.mart_jma_forecast_temps
       # 日別観測値を観測開始から取る初回は、ほかの取得と合わせて約 3 時間かかる。2 回目からは 1 時間ほど
       timeout_minutes: 300
     secrets:
