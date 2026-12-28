@@ -10,6 +10,7 @@ topics:
   - 観測所
   - アメダス
   - 気象庁
+primary_key: [station_id]
 sources:
   - amedas
 columns:

@@ -20,6 +20,7 @@ topics:
   - 最高気温
   - 最低気温
   - 気象庁
+primary_key: [office_code, report_datetime, station_id, forecast_datetime]
 sources:
   - forecast
 columns:

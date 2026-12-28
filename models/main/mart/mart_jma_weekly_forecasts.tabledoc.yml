@@ -20,6 +20,7 @@ topics:
   - 降水確率
   - 予報区
   - 気象庁
+primary_key: [office_code, report_datetime, area_code, forecast_date]
 sources:
   - forecast
 columns:

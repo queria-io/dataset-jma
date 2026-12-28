@@ -26,6 +26,7 @@ topics:
   - 長期変化
   - 気象官署
   - 気象庁
+primary_key: [block_no, year, month]
 sources:
   - etrn
 columns:

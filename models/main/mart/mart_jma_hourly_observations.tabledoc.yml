@@ -23,6 +23,7 @@ topics:
   - 気圧
   - 気象官署
   - 気象庁
+primary_key: [block_no, observed_date, hour]
 sources:
   - etrn
 columns:

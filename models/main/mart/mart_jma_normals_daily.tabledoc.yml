@@ -18,6 +18,7 @@ topics:
   - 降水量
   - アメダス
   - 気象庁
+primary_key: [station_id, month, day]
 sources:
   - normal
 columns:

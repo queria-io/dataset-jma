@@ -18,6 +18,7 @@ topics:
   - 最大風速
   - 暴風域
   - 気象庁
+primary_key: [international_id, analysis_time]
 sources:
   - Besttracks
 columns:

@@ -22,6 +22,7 @@ topics:
   - 注意報
   - 大雨
   - 防災
+primary_key: [reported_at, area_code, warning_code, publishing_office]
 columns:
   - name: reported_at
     title:

@@ -21,6 +21,7 @@ topics:
   - 生物季節観測
   - 気候変動
   - 気象庁
+primary_key: [block_no, species, phenomenon, year]
 sources:
   - data
 columns:
