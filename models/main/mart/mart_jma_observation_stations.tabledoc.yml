@@ -17,6 +17,7 @@ topics:
   - 気象官署
   - 気象台
   - 気象庁
+primary_key: [block_no]
 sources:
   - etrn
 columns:

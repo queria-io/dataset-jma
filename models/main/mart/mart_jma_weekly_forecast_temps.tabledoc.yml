@@ -22,6 +22,7 @@ topics:
   - 最低気温
   - 平年値
   - 気象庁
+primary_key: [office_code, report_datetime, station_id, forecast_date]
 sources:
   - forecast
 columns:

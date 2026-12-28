@@ -27,6 +27,7 @@ topics:
   - 積雪
   - 気象官署
   - 気象庁
+primary_key: [block_no, observed_date]
 sources:
   - obsdl
 columns:

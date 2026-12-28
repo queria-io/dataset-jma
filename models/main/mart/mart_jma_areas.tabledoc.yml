@@ -10,6 +10,7 @@ topics:
   - 地域コード
   - 予報区
   - 気象庁
+primary_key: [level, area_code]
 sources:
   - area
 columns:
