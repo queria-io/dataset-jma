@@ -1,0 +1,179 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: main.mart_jma_typhoon_tracks
+title:
+  ja: 気象庁 台風経路（ベストトラック）
+  en: JMA typhoon tracks (best track)
+description:
+  ja: |-
+    台風の経路（ベストトラック）です。1951 年以降の台風の 6 時間ごとの中心位置・中心気圧・最大風速・暴風域と強風域の半径・日本への上陸と通過を持ちます。
+
+    - 上陸・通過のフラグ（is_landfall）は 1991 年以降の台風だけに付きます
+  en: |-
+    Typhoon tracks (best track). For typhoons since 1951, it has the 6-hourly center position, central pressure, maximum wind speed, radii of the 50-knot and 30-knot wind areas, and landfall on and passage over Japan.
+
+    - The landfall and passage flag (is_landfall) is set only for typhoons from 1991 onward
+topics:
+  - 台風
+  - 経路
+  - 中心気圧
+  - 最大風速
+  - 暴風域
+  - 気象庁
+primary_key: [international_id, analysis_time]
+sources:
+  - Besttracks
+columns:
+  - name: international_id
+    title:
+      ja: 国際番号
+      en: International number
+    description:
+      ja: 西暦下2桁 + 年内の通し番号（例 2604 は2026年の台風4号）
+      en: Last 2 digits of the year + sequential number within the year (e.g., 2604 is Typhoon No. 4 of 2026)
+  - name: season
+    title:
+      ja: 発生年
+      en: Year of occurrence
+    description:
+      ja: 国際番号の年。年をまたぐ台風では解析時刻の年と一致しないことがある
+      en: Year of the international number. For typhoons spanning two years, it may differ from the year of the analysis time
+  - name: serial_number
+    title:
+      ja: 号数
+      en: Issue number
+    description:
+      ja: 年内の通し番号（台風何号か）
+      en: Sequential number within the year (the typhoon number)
+  - name: name
+    title:
+      ja: 国際名
+      en: International name
+    description:
+      ja: アジア名（2000年以降）または当時の英語名。命名前の台風はNULL
+      en: Asian name (from 2000) or the English name of the time. NULL for typhoons before naming
+  - name: analysis_time
+    title:
+      ja: 解析時刻
+      en: Analysis time
+    description:
+      ja: 日本標準時。原則6時間間隔（上陸前後などは3時間間隔になることがある）
+      en: Japan Standard Time. In principle at 6-hour intervals (may be 3-hour intervals around landfall, etc.)
+  - name: analysis_time_utc
+    title:
+      ja: 解析時刻（UTC）
+      en: Analysis time (UTC)
+    description:
+      ja: 元データの協定世界時
+      en: Coordinated Universal Time of the original data
+  - name: grade_code
+    title:
+      ja: 階級コード
+      en: Grade code
+    description:
+      ja: 2:熱帯低気圧 3:台風TS 4:台風STS 5:台風TY 6:温帯低気圧 7:責任領域に入った直後 9:TS以上の熱帯低気圧
+      en: '2: tropical depression 3: typhoon TS 4: typhoon STS 5: typhoon TY 6: extratropical cyclone 7: just after entering the area of responsibility 9: tropical cyclone of TS intensity or higher'
+  - name: grade
+    title:
+      ja: 階級
+      en: Grade
+    description:
+      ja: 階級コードの名称。台風として扱われるのはTS・STS・TYの3階級
+      en: Name of the grade code. The three grades TS, STS, and TY are treated as typhoons
+  - name: latitude
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 中心の緯度（十進度、0.1度単位）
+      en: Latitude of the center (decimal degrees, in units of 0.1 degrees)
+  - name: longitude
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 中心の経度（十進度、0.1度単位）。日付変更線を越えた場合は180を超える値（最大188.0）になる
+      en: Longitude of the center (decimal degrees, in units of 0.1 degrees). Values exceed 180 (maximum 188.0) when crossing the International Date Line
+  - name: central_pressure_hpa
+    title:
+      ja: 中心気圧
+      en: Central pressure
+    description:
+      ja: 中心気圧（hPa）
+      en: Central pressure (hPa)
+  - name: max_wind_speed_kt
+    title:
+      ja: 最大風速（ノット）
+      en: Maximum wind speed (knots)
+    description:
+      ja: 10分間平均の最大風速。1977年より前と、熱帯低気圧・温帯低気圧の期間はNULL
+      en: 10-minute average maximum wind speed. NULL before 1977 and during tropical depression and extratropical cyclone periods
+  - name: max_wind_speed_ms
+    title:
+      ja: 最大風速（m/s）
+      en: Maximum wind speed (m/s)
+    description:
+      ja: 最大風速をm/sに換算した値（1ノット=0.514444m/s）
+      en: Maximum wind speed converted to m/s (1 knot=0.514444m/s)
+  - name: wind50_direction_code
+    title:
+      ja: 暴風域方向コード
+      en: Storm area direction code
+    description:
+      ja: 0:なし 1:北東 2:東 3:南東 4:南 5:南西 6:西 7:北西 8:北 9:同心円
+      en: '0: none 1: northeast 2: east 3: southeast 4: south 5: southwest 6: west 7: northwest 8: north 9: concentric'
+  - name: wind50_direction
+    title:
+      ja: 暴風域の長径方向
+      en: Direction of the longest radius of the storm area
+    description:
+      ja: 暴風域（50ノット以上）の長径がどの方向かの名称
+      en: Name of the direction of the longest radius of the storm area (50 knots or more)
+  - name: wind50_longest_radius_nm
+    title:
+      ja: 暴風域の長径
+      en: Longest radius of storm area
+    description:
+      ja: 50ノット以上の風域の長径（海里、1海里=1.852km）。暴風域がない場合は0で、1977年より前はNULL
+      en: Longest radius of the area with winds of 50 knots or more (nautical miles, 1 nautical mile=1.852km). 0 if there is no storm area, and NULL before 1977
+  - name: wind50_shortest_radius_nm
+    title:
+      ja: 暴風域の短径
+      en: Shortest radius of storm area
+    description:
+      ja: 50ノット以上の風域の短径（海里）
+      en: Shortest radius of the area with winds of 50 knots or more (nautical miles)
+  - name: wind30_direction_code
+    title:
+      ja: 強風域方向コード
+      en: Strong wind area direction code
+    description:
+      ja: コード体系は暴風域方向コードと同じ
+      en: The code system is the same as that of the storm area direction code
+  - name: wind30_direction
+    title:
+      ja: 強風域の長径方向
+      en: Direction of the longest radius of the strong wind area
+    description:
+      ja: 強風域（30ノット以上）の長径がどの方向かの名称
+      en: Name of the direction of the longest radius of the strong wind area (30 knots or more)
+  - name: wind30_longest_radius_nm
+    title:
+      ja: 強風域の長径
+      en: Longest radius of strong wind area
+    description:
+      ja: 30ノット以上の風域の長径（海里、1海里=1.852km）。1977年より前はNULL
+      en: Longest radius of the area with winds of 30 knots or more (nautical miles, 1 nautical mile=1.852km). NULL before 1977
+  - name: wind30_shortest_radius_nm
+    title:
+      ja: 強風域の短径
+      en: Shortest radius of strong wind area
+    description:
+      ja: 30ノット以上の風域の短径（海里）
+      en: Shortest radius of the area with winds of 30 knots or more (nautical miles)
+  - name: is_landfall
+    title:
+      ja: 上陸・通過
+      en: Landfall or passage
+    description:
+      ja: この解析時刻から1時間以内に日本の陸地へ上陸または通過したか。フラグが付くのは1991年以降の台風だけで、それより前は実際に上陸した台風でも false になる
+      en: Whether it made landfall on or passed over Japanese land within 1 hour of this analysis time. The flag is set only for typhoons from 1991 onward; earlier typhoons are false even if they actually made landfall

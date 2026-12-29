@@ -1,0 +1,118 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: main.mart_jma_monthly_observations
+title:
+  ja: 気象庁 月別観測値（気象官署、観測開始から）
+  en: JMA monthly observations (meteorological observatories, since observations began)
+description:
+  ja: |-
+    気象官署の月別観測値です。観測所 × 年月ごとに気温（日平均・日最高・日最低の月平均）、降水量・日照時間・降雪の月合計、湿度・風速・海面気圧の月平均を持ちます。
+
+    - 観測開始の年から前月までです。東京は 1875 年から、多くの地点は 1880〜1950 年代からです
+    - 資料不足値（"]"）・疑問値・欠測・観測していない要素・現象のない月は NULL です。準正常値（")"）は値として入っています
+    - 観測所の移転があっても系列はつないだままです。長期の比較では移転の時期に注意してください
+  en: |-
+    Monthly observations from meteorological observatories. For each station and month, it has temperature (monthly means of daily mean, maximum, and minimum), monthly totals of precipitation, sunshine duration, and snowfall, and monthly means of humidity, wind speed, and sea-level pressure.
+
+    - Covers from the year observations began to the previous month. Tokyo starts in 1875, and many points start between the 1880s and the 1950s
+    - Values based on insufficient data ("]"), questionable values, missing values, elements that are not observed, and months without the phenomenon are NULL. Quasi-normal values (")") are included as values
+    - Series remain joined even where a station was relocated. Check when relocations happened before making long-term comparisons
+topics:
+  - 気象
+  - 観測値
+  - 気温
+  - 降水量
+  - 日照時間
+  - 積雪
+  - 気候
+  - 長期変化
+  - 気象官署
+  - 気象庁
+primary_key: [block_no, year, month]
+sources:
+  - etrn
+columns:
+  - name: block_no
+    title:
+      ja: 観測所番号
+      en: Observation station number
+    description:
+      ja: 気象官署のブロック番号（5桁）。mart_jma_observation_stationsと結合できる
+      en: Block number of the meteorological office (5 digits). Can be joined with mart_jma_observation_stations
+  - name: year
+    title:
+      ja: 年
+      en: Year
+  - name: month
+    title:
+      ja: 月
+      en: Month
+  - name: month_start
+    title:
+      ja: 月の初日
+      en: First day of month
+    description:
+      ja: 年と月から作った日付（その月の1日）
+      en: Date built from year and month (the 1st of the month)
+  - name: temp_avg_c
+    title:
+      ja: 月平均気温
+      en: Monthly mean temperature
+    description:
+      ja: 日平均気温の月平均値（℃）
+      en: Monthly mean of daily mean temperature (℃)
+  - name: temp_max_avg_c
+    title:
+      ja: 日最高気温の月平均
+      en: Monthly mean of daily maximum temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
+  - name: temp_min_avg_c
+    title:
+      ja: 日最低気温の月平均
+      en: Monthly mean of daily minimum temperature
+    description:
+      ja: 摂氏（℃）
+      en: Degrees Celsius (℃)
+  - name: precipitation_mm
+    title:
+      ja: 月降水量
+      en: Monthly precipitation
+    description:
+      ja: 合計（mm）
+      en: Total (mm)
+  - name: sunshine_hours
+    title:
+      ja: 月間日照時間
+      en: Monthly sunshine duration
+    description:
+      ja: 合計（時間）
+      en: Total (hours)
+  - name: snowfall_cm
+    title:
+      ja: 月間降雪量
+      en: Monthly snowfall
+    description:
+      ja: 降雪の深さの合計（cm）。降雪を観測していない地点・現象のない月はNULL
+      en: Total snowfall depth (cm). NULL for stations that do not observe snowfall and for months without the phenomenon
+  - name: humidity_avg_pct
+    title:
+      ja: 平均湿度
+      en: Mean humidity
+    description:
+      ja: 相対湿度の月平均値（%）
+      en: Monthly mean relative humidity (%)
+  - name: wind_speed_avg_ms
+    title:
+      ja: 平均風速
+      en: Mean wind speed
+    description:
+      ja: 月平均値（m/s）
+      en: Monthly mean (m/s)
+  - name: pressure_sea_hpa
+    title:
+      ja: 海面気圧
+      en: Sea level pressure
+    description:
+      ja: 月平均値（hPa）
+      en: Monthly mean (hPa)

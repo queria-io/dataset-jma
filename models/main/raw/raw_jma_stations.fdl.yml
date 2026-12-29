@@ -1,0 +1,45 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: main.raw_jma_stations
+description: 気象庁アメダス観測所一覧（amedastable.json）の生データ
+hidden: true
+columns:
+  - name: station_id
+    description:
+      ja: 観測所ID（アメダス番号、5桁）
+      en: Observation station ID (AMeDAS number, 5 digits)
+  - name: name
+    description:
+      ja: 観測所名（漢字）
+      en: Observation station name (kanji)
+  - name: name_kana
+    description:
+      ja: 観測所名（カナ）
+      en: Observation station name (kana)
+  - name: name_en
+    description:
+      ja: 観測所名（英語）
+      en: Observation station name (English)
+  - name: lat
+    description:
+      ja: 緯度（十進度）
+      en: Latitude (decimal degrees)
+  - name: lon
+    description:
+      ja: 経度（十進度）
+      en: Longitude (decimal degrees)
+  - name: elevation
+    description:
+      ja: 標高（m）
+      en: Elevation (m)
+  - name: station_type
+    description:
+      ja: 観測所種別（A〜G）
+      en: Observation station type (A〜G)
+  - name: is_office
+    description:
+      ja: 気象官署フラグ（種別A/B）
+      en: Meteorological office flag (type A/B)
+  - name: elems
+    description:
+      ja: 観測種目フラグ（気象庁仕様の8桁文字列）
+      en: Observation element flags (8-digit string in the JMA specification)

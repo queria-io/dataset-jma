@@ -1,0 +1,55 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: main.mart_jma_areas
+title:
+  ja: 気象庁 地域コード
+  en: JMA area codes
+description:
+  ja: 気象庁の予報区の地域コードの階層マスタです。地方・府県予報区・一次細分区域・市町村等のコード・階層・名称・所管気象台・親コードを持ちます。
+  en: Hierarchical master of the area codes of JMA forecast areas. It has the code, hierarchy level, name, responsible meteorological observatory, and parent code of regions, prefectural forecast areas, primary subdivision areas, municipality-level areas, and others.
+topics:
+  - 気象
+  - 地域コード
+  - 予報区
+  - 気象庁
+primary_key: [level, area_code]
+sources:
+  - area
+columns:
+  - name: area_code
+    title:
+      ja: 地域コード
+      en: Area code
+  - name: level
+    title:
+      ja: 階層
+      en: Hierarchy level
+    description: center / office / class10 / class15 / class20
+  - name: name
+    title:
+      ja: 地域名
+      en: Area name
+  - name: name_en
+    title:
+      ja: 地域名（英語）
+      en: Area name (English)
+  - name: name_kana
+    title:
+      ja: 地域名（カナ）
+      en: Area name (kana)
+    description:
+      ja: class20（市区町村）のみ
+      en: class20 (municipality) only
+  - name: office_name
+    title:
+      ja: 担当気象台名
+      en: Responsible meteorological observatory name
+    description:
+      ja: center / office のみ
+      en: center / office only
+  - name: parent_code
+    title:
+      ja: 親地域コード
+      en: Parent area code
+    description:
+      ja: 上位階層のコード（centerはNULL）
+      en: Code of the parent level (NULL for center)
