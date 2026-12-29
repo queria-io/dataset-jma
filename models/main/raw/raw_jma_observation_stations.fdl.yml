@@ -1,0 +1,29 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: main.raw_jma_observation_stations
+description: 気象官署の観測所レジストリ（過去の気象データ検索の観測所選択ページ）の生データ
+hidden: true
+columns:
+  - name: block_no
+    description:
+      ja: 観測所番号（気象官署、5桁のブロック番号）
+      en: Observation station number (meteorological office, 5-digit block number)
+  - name: prec_no
+    description:
+      ja: 都府県・地方の区分コード
+      en: Classification code for the prefecture or region
+  - name: station_name
+    description:
+      ja: 観測所名（漢字）
+      en: Observation station name (kanji)
+  - name: station_kana
+    description:
+      ja: 観測所名（カナ）
+      en: Observation station name (kana)
+  - name: lat
+    description:
+      ja: 緯度（十進度）
+      en: Latitude (decimal degrees)
+  - name: lon
+    description:
+      ja: 経度（十進度）
+      en: Longitude (decimal degrees)

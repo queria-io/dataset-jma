@@ -1,0 +1,66 @@
+$schema: https://fdl.queria.io/schemas/table/v1.json
+table: main.mart_jma_observation_stations
+title:
+  ja: 気象庁 観測所（気象官署）
+  en: JMA observation stations (meteorological observatories)
+description:
+  ja: |-
+    日別・時別の観測値を観測している気象官署の一覧です。ブロック番号・地点名・緯度経度を持ちます。
+
+    - アメダス観測所（mart_jma_stations）とは番号の体系が違います。両者は地点名で対応づけてください
+  en: |-
+    List of the meteorological observatories that make daily and hourly observations. It has block number, point name, and latitude and longitude.
+
+    - The numbering system differs from that of AMeDAS stations (mart_jma_stations). Match the two by point name
+topics:
+  - 気象
+  - 観測所
+  - 気象官署
+  - 気象台
+  - 気象庁
+primary_key: [block_no]
+sources:
+  - etrn
+columns:
+  - name: block_no
+    title:
+      ja: 観測所番号
+      en: Observation station number
+    description:
+      ja: 気象官署のブロック番号（5桁）。mart_jma_daily_observationsと結合できる
+      en: Block number of the meteorological office (5 digits). Can be joined with mart_jma_daily_observations
+  - name: prec_no
+    title:
+      ja: 地方区分コード
+      en: Regional division code
+    description:
+      ja: 都府県・地方の区分コード（北海道などは複数に分かれる）
+      en: Classification code of the prefecture or region (some, such as 北海道, are split into several)
+  - name: station_name
+    title:
+      ja: 観測所名
+      en: Observation station name
+    description:
+      ja: 漢字表記
+      en: Kanji notation
+  - name: station_kana
+    title:
+      ja: 観測所名（カナ）
+      en: Observation station name (kana)
+    description:
+      ja: カナ表記
+      en: Kana notation
+  - name: lat
+    title:
+      ja: 緯度
+      en: Latitude
+    description:
+      ja: 十進度（世界測地系）
+      en: Decimal degrees (World Geodetic System)
+  - name: lon
+    title:
+      ja: 経度
+      en: Longitude
+    description:
+      ja: 十進度（世界測地系）
+      en: Decimal degrees (World Geodetic System)

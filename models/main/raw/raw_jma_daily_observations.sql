@@ -2,7 +2,7 @@
    元データ: https://www.data.jma.go.jp/risk/obsdl/
    daily_observations.py が観測所 × 約 30 年ごとに取得し、_source.daily_observations に残す #}
 
-{{ config(materialized='view') }}
+{{ config(materialized='ephemeral') }}
 
 select * exclude (_unit)
 from {{ source('jma_source', 'daily_observations') }}
